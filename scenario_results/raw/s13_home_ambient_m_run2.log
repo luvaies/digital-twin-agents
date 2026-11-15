@@ -1,0 +1,284 @@
+# scenario=s13_home_ambient label=m_run2 commit=4e03fe5 dirty=0
+# started=2026-11-14T23:36:51+01:00
+Runtime Services (RTS) is running at 127.0.1.1:42617
+Agent mind inspector is running at http://127.0.1.1:3272
+CArtAgO Http Server running on http://127.0.1.1:3273
+23:36:52.662 [jacamo.platform.Cartago] INFORMACIÓN Workspace wks created.
+23:36:52.668 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] Artifact initialised.
+23:36:52.668 [jacamo.platform.Cartago] INFORMACIÓN artifact emer_api: digital_twin.EmergencyAPIArtifact() at wks created.
+23:36:52.670 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Artifact initialised (15 s expected period, timeout 3 periods).
+23:36:52.670 [jacamo.platform.Cartago] INFORMACIÓN artifact non_ctrl_env: digital_twin.NonControlledEnvSensorArtifact() at wks created.
+23:36:52.671 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] Initialized. Biomarkers: [glucose, spo2, hr]  Env types: [pm25, humidity, temperature, co2, noise, light, motion, pollution, humidity_outdoor, air_quality_index]
+23:36:52.672 [jacamo.platform.Cartago] INFORMACIÓN artifact store: digital_twin.HumanHistoryArtifact() at wks created.
+23:36:52.673 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Artifact initialised (home ambient + wearable).
+23:36:52.674 [jacamo.platform.Cartago] INFORMACIÓN artifact env: digital_twin.EnvSensorArtifact() at wks created.
+23:36:52.675 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Artifact initialised (temperature, CO2, noise, light, motion).
+23:36:52.675 [jacamo.platform.Cartago] INFORMACIÓN artifact home: digital_twin.HomeSensorArtifact() at wks created.
+23:36:52.691 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] SCENARIO s13_home_ambient starting
+23:36:52.691 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ACTIVE: patient perceived in controlled (transition 0).
+23:36:52.691 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment: controlled
+23:36:52.692 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INACTIVE: patient perceived in controlled (transition 0).
+23:36:52.694 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment manager started.
+23:36:52.695 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] 
+*************************************************************
+To trigger a context transition, use: !force_transition(NewEnvironment)
+Example: !force_transition(noncontrolled)
+Example: !force_transition(controlled)
+*************************************************************
+
+23:36:52.697 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN 
+[CTRL-ENV] *************************************************************
+[CTRL-ENV] Starting patient monitoring in CONTROLLED environment...
+[CTRL-ENV] *************************************************************
+23:36:52.698 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Patient safety monitoring cycle initialised.
+23:36:52.698 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Degradation and recovery are event-driven (sensor_status/2 and the ambient sensor status percepts).
+23:36:52.698 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment updated to: controlled
+23:36:52.699 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Insufficient history for threshold personalisation (need n>=10 per marker).
+23:36:52.699 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN 
+[NON-CTRL-ENV] *************************************************************
+[NON-CTRL-ENV] Starting patient monitoring in NON-CONTROLLED environment...
+[NON-CTRL-ENV] Using conservative thresholds and multi-reading confirmation.
+[NON-CTRL-ENV] *************************************************************
+
+23:36:52.699 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Patient safety monitoring cycle initialised.
+23:36:52.700 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment updated to: controlled
+23:36:52.700 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Degradation and recovery are event-driven (sensor_status/2 and the ambient sensor status percepts).
+23:36:52.700 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Insufficient history for threshold personalisation (need n>=15 per marker).
+23:36:52.706 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Patient environment: controlled (transition 0)
+23:36:52.710 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Environment updated to: controlled
+23:36:52.710 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ACTIVE: patient perceived in controlled (transition 0).
+23:36:52.711 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INACTIVE: patient perceived in controlled (transition 0).
+23:36:52.713 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Environment updated to: controlled (sensors OUT OF range)
+23:36:52.749 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Emergency coordinator initialized with TRIAGE system.
+23:36:52.749 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Severity levels: CRITICAL → URGENT → WARNING → MONITOR; sensor loss handled separately
+23:36:54.702 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] sensor period 2000 ms for every sensor
+23:36:54.702 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] staying in controlled
+23:36:54.704 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 1 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:36:54.708 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:36:54.709 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | environment       |
+23:36:54.709 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:36:54.709 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:54.712 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:54.716 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:36:54.716 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:54.719 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+23:36:54.719 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | mean     | n     | environment       |
+23:36:54.719 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+23:36:54.719 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    1 | environment=controlled    |
+23:36:54.720 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment -> status=good current=[(pm25 = 12),(humidity = 55),(co2 = 650),(temperature = 22)] missing=[]
+23:36:54.722 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    1 | environment=controlled    |
+23:36:54.725 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    1 | environment=controlled    |
+23:36:55.726 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 2 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:36:55.727 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:55.729 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:55.732 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    2 | environment=controlled    |
+23:36:55.733 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    2 | environment=controlled    |
+23:36:55.733 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:36:55.735 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:55.736 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    2 | environment=controlled    |
+23:36:56.738 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 3 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:36:56.739 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:56.740 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:56.743 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:36:56.743 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:56.744 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    3 | environment=controlled    |
+23:36:56.745 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    3 | environment=controlled    |
+23:36:56.747 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    3 | environment=controlled    |
+23:36:57.749 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] HOME co2=1200 temperature=22 from step 4
+23:36:57.750 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 4 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=1200 temperature=22
+23:36:57.751 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:57.752 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:57.755 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    4 | environment=controlled    |
+23:36:57.757 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value= 1200,00 | environment=controlled    |
+23:36:57.757 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:57.757 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    4 | environment=controlled    |
+23:36:57.759 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    4 | environment=controlled    |
+23:36:57.761 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment -> status=bad current=[(pm25 = 12),(humidity = 55),(co2 = 1200),(temperature = 22)] missing=[]
+23:36:58.762 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 5 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=1200 temperature=22
+23:36:58.763 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:58.764 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:58.766 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value= 1200,00 | environment=controlled    |
+23:36:58.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    5 | environment=controlled    |
+23:36:58.768 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:58.769 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    5 | environment=controlled    |
+23:36:58.771 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    5 | environment=controlled    |
+23:36:59.772 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 6 spo2=88 hr=75 glucose=100 pm25=12 humidity=55 co2=1200 temperature=22
+23:36:59.773 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:36:59.774 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:36:59.776 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value= 1200,00 | environment=controlled    |
+23:36:59.777 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    6 | environment=controlled    |
+23:36:59.778 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:36:59.778 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    6 | environment=controlled    |
+23:36:59.780 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   88,00 | mean=   95,50 | n=    6 | environment=controlled    |
+23:36:59.784 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert state for spo2: open at tier 1
+23:36:59.785 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ALERT spo2 value=88 environment=controlled env=bad conf=0.7121793910304485 staleness=5.0E-5min id=alert(controlled_env_agent,1794695812685) trend=available ambient=available | RiskScore=0.6229 (urgent)
+23:36:59.786 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  ALERT received: patient=patient_001 marker=spo2 value=88 environment=controlled conf=0.7121793910304485 | RiskScore=0.6229 (urgent) id=alert(controlled_env_agent,1794695812685)
+23:36:59.787 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812685) accepted by the coordinator
+23:36:59.787 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT: spo2=88 crosses urgent threshold 90
+23:36:59.788 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Final severity: URGENT (threshold=urgent, risk=urgent, score=0.6229)
+23:36:59.791 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] CBR: no resolved episodes yet — cold start, severity unchanged.
+23:36:59.791 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT PROTOCOL: Contacting medical professional (RiskScore=0.6229)
+23:36:59.793 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] store_episode | id=0 | patient=patient_001 | spo2=88,0 | controlled/bad | risk=0,623(urgent) | action=call_doctor
+23:36:59.795 [digital_twin.EmergencyAPIArtifact] ADVERTENCIA [EmergencyAPI] ⚠️  URGENT - MEDICAL CONTACT
+  Patient: patient_001
+  Biomarker: spo2 = 88,00
+  Environment: controlled
+  Confidence: 0,71
+  Recommendation: Medical evaluation advised
+  History: [reading(88,0.8075,1794695819779,wearable),reading(97,0.8075,1794695818770,wearable),reading(97,0.8075,1794695817759,wearable),reading(97,0.8075,1794695816746,wearable),reading(97,0.8075,1794695815734,wearable)]
+23:36:59.795 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] 📞 Medical professional notified for spo2
+23:36:59.796 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Doctor acknowledgment received for spo2
+23:36:59.798 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=0 | outcome=no_data
+23:36:59.799 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812685) completed by the coordinator: action=call_doctor episode=0
+23:36:59.800 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 0 ack recorded for spo2 (patient outcome pending follow-up)
+23:36:59.801 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Follow-up started for episode 0 (spo2)
+23:37:00.782 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 7 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=1200 temperature=22
+23:37:00.783 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:00.784 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:37:00.784 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | environment       |
+23:37:00.784 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:37:00.784 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:00.786 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    7 | environment=controlled    |
+23:37:00.786 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value= 1200,00 | environment=controlled    |
+23:37:00.787 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:37:00.787 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    7 | environment=controlled    |
+23:37:00.787 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,71 | n=    7 | environment=controlled    |
+23:37:00.794 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Alert for spo2 closed: value 97 back in normal range.
+23:37:00.795 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Episode 0 outcome: improved (spo2, after 0 follow-up readings)
+23:37:00.795 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=0 | outcome=improved
+23:37:00.796 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 0 outcome recorded: improved (from controlled_env_agent)
+23:37:00.932 [digital_twin.RangedSensorArtifact] ADVERTENCIA [home] Timeout for sensor motion (no reading for more than 3 x 2000 ms)
+23:37:00.933 [digital_twin.RangedSensorArtifact] ADVERTENCIA [home] Timeout for sensor light (no reading for more than 3 x 2000 ms)
+23:37:00.933 [digital_twin.RangedSensorArtifact] ADVERTENCIA [home] Timeout for sensor noise (no reading for more than 3 x 2000 ms)
+23:37:01.789 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] HOME co2=650 temperature=17 from step 8
+23:37:01.789 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 8 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=17
+23:37:01.790 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:01.791 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:01.793 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:01.794 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   17,00 | environment=controlled    |
+23:37:01.794 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    8 | environment=controlled    |
+23:37:01.795 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    8 | environment=controlled    |
+23:37:01.795 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment -> status=good current=[(pm25 = 12),(humidity = 55),(co2 = 650),(temperature = 22)] missing=[]
+23:37:01.796 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,88 | n=    8 | environment=controlled    |
+23:37:01.796 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment -> status=bad current=[(pm25 = 12),(humidity = 55),(co2 = 650),(temperature = 17)] missing=[]
+23:37:02.797 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 9 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=17
+23:37:02.798 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:02.799 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:02.800 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:02.801 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    9 | environment=controlled    |
+23:37:02.801 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   17,00 | environment=controlled    |
+23:37:02.802 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+23:37:02.802 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | mean     | n     | environment       |
+23:37:02.802 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+23:37:02.802 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    9 | environment=controlled    |
+23:37:02.803 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   96,00 | n=    9 | environment=controlled    |
+23:37:03.805 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 10 spo2=88 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=17
+23:37:03.806 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:03.806 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:03.808 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:03.809 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   17,00 | environment=controlled    |
+23:37:03.809 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   10 | environment=controlled    |
+23:37:03.810 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   10 | environment=controlled    |
+23:37:03.811 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   88,00 | mean=   95,20 | n=   10 | environment=controlled    |
+23:37:03.812 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert state for spo2: open at tier 1
+23:37:03.812 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ALERT spo2 value=88 environment=controlled env=bad conf=0.7122031299478342 staleness=1.6666666666666667E-5min id=alert(controlled_env_agent,1794695812686) trend=available ambient=available | RiskScore=0.6229 (urgent)
+23:37:03.813 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812686) accepted by the coordinator
+23:37:03.813 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  ALERT received: patient=patient_001 marker=spo2 value=88 environment=controlled conf=0.7122031299478342 | RiskScore=0.6229 (urgent) id=alert(controlled_env_agent,1794695812686)
+23:37:03.814 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT: spo2=88 crosses urgent threshold 90
+23:37:03.815 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Final severity: URGENT (threshold=urgent, risk=urgent, score=0.6229)
+23:37:03.817 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] CBR: only 1 matching cases for spo2 (need 3) — keeping urgent
+23:37:03.819 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT: Doctor already contacted for spo2 (RiskScore=0.6229)
+23:37:03.820 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG]    Notifying family for awareness
+23:37:03.821 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] store_episode | id=1 | patient=patient_001 | spo2=88,0 | controlled/bad | risk=0,623(urgent) | action=notify_family
+23:37:03.822 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] ℹ️  WARNING - FAMILY NOTIFICATION
+  Patient: patient_001
+  Biomarker: spo2 = 88,00
+  Environment: controlled
+  Confidence: 0,71
+  Action: Monitor patient, check-in recommended
+  History: [reading(88,0.8075,1794695823811,wearable),reading(97,0.8075,1794695822803,wearable),reading(97,0.8075,1794695821795,wearable),reading(97,0.8075,1794695820787,wearable),reading(88,0.8075,1794695819779,wearable)]
+23:37:03.823 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] 📱 Family/caregiver notified for spo2
+23:37:03.823 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Family acknowledgment received for spo2
+23:37:03.824 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=1 | outcome=no_data
+23:37:03.825 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 1 ack recorded for spo2 (patient outcome pending follow-up)
+23:37:03.825 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812686) completed by the coordinator: action=notify_family episode=1
+23:37:03.826 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Follow-up started for episode 1 (spo2)
+23:37:04.813 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 11 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=17
+23:37:04.814 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:04.815 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:04.817 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:04.821 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   11 | environment=controlled    |
+23:37:04.822 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   11 | environment=controlled    |
+23:37:04.822 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   17,00 | environment=controlled    |
+23:37:04.823 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,36 | n=   11 | environment=controlled    |
+23:37:04.825 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Alert for spo2 closed: value 97 back in normal range.
+23:37:04.826 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Episode 1 outcome: improved (spo2, after 0 follow-up readings)
+23:37:04.827 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=1 | outcome=improved
+23:37:04.827 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 1 outcome recorded: improved (from controlled_env_agent)
+23:37:05.824 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] HOME co2=650 temperature=22 from step 12
+23:37:05.824 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 12 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:37:05.825 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:05.826 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:05.827 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:05.828 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   12 | environment=controlled    |
+23:37:05.829 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:37:05.829 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment -> status=good current=[(pm25 = 12),(humidity = 55),(co2 = 650),(temperature = 22)] missing=[]
+23:37:05.829 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   12 | environment=controlled    |
+23:37:05.830 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,50 | n=   12 | environment=controlled    |
+23:37:06.831 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 13 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:37:06.832 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:06.833 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:06.834 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:37:06.834 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | environment       |
+23:37:06.834 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+23:37:06.834 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:06.835 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:37:06.835 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   13 | environment=controlled    |
+23:37:06.836 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   13 | environment=controlled    |
+23:37:06.837 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,62 | n=   13 | environment=controlled    |
+23:37:07.839 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 14 spo2=88 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:37:07.839 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:07.840 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:07.841 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:07.841 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:37:07.842 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   14 | environment=controlled    |
+23:37:07.842 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   14 | environment=controlled    |
+23:37:07.843 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   88,00 | mean=   95,07 | n=   14 | environment=controlled    |
+23:37:07.844 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert state for spo2: open at tier 1
+23:37:07.844 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ALERT spo2 value=88 environment=controlled env=good conf=0.791336811053149 staleness=1.6666666666666667E-5min id=alert(controlled_env_agent,1794695812687) trend=available ambient=available | RiskScore=0.5935 (warning)
+23:37:07.845 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  ALERT received: patient=patient_001 marker=spo2 value=88 environment=controlled conf=0.791336811053149 | RiskScore=0.5935 (warning) id=alert(controlled_env_agent,1794695812687)
+23:37:07.845 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812687) accepted by the coordinator
+23:37:07.845 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT: spo2=88 crosses urgent threshold 90
+23:37:07.846 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Final severity: URGENT (threshold=urgent, risk=warning, score=0.5935)
+23:37:07.847 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] CBR: only 2 matching cases for spo2 (need 3) — keeping urgent
+23:37:07.848 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  URGENT: Doctor already contacted for spo2 (RiskScore=0.5935)
+23:37:07.848 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG]    Notifying family for awareness
+23:37:07.848 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] store_episode | id=2 | patient=patient_001 | spo2=88,0 | controlled/good | risk=0,594(urgent) | action=notify_family
+23:37:07.849 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] ℹ️  WARNING - FAMILY NOTIFICATION
+  Patient: patient_001
+  Biomarker: spo2 = 88,00
+  Environment: controlled
+  Confidence: 0,79
+  Action: Monitor patient, check-in recommended
+  History: [reading(88,0.8075,1794695827843,wearable),reading(97,0.8075,1794695826837,wearable),reading(97,0.8075,1794695825830,wearable),reading(97,0.8075,1794695824822,wearable),reading(88,0.8075,1794695823811,wearable)]
+23:37:07.849 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] 📱 Family/caregiver notified for spo2
+23:37:07.849 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Family acknowledgment received for spo2
+23:37:07.850 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Alert alert(controlled_env_agent,1794695812687) completed by the coordinator: action=notify_family episode=2
+23:37:07.850 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Follow-up started for episode 2 (spo2)
+23:37:07.850 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=2 | outcome=no_data
+23:37:07.850 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 2 ack recorded for spo2 (patient outcome pending follow-up)
+23:37:08.845 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 15 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+23:37:08.845 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pm25               | value=   12,00 | environment=controlled    |
+23:37:08.846 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity           | value=   55,00 | environment=controlled    |
+23:37:08.848 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=co2                | value=  650,00 | environment=controlled    |
+23:37:08.848 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=temperature        | value=   22,00 | environment=controlled    |
+23:37:08.849 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=   15 | environment=controlled    |
+23:37:08.850 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   15 | environment=controlled    |
+23:37:08.850 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   95,20 | n=   15 | environment=controlled    |
+23:37:08.851 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Alert for spo2 closed: value 97 back in normal range.
+23:37:08.851 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [controlled_env_agent] Episode 2 outcome: improved (spo2, after 0 follow-up readings)
+23:37:08.851 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=2 | outcome=improved
+23:37:08.852 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 2 outcome recorded: improved (from controlled_env_agent)
+23:37:09.851 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] END steps=15
+23:37:13.852 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STOP
+# exit=0 finished=2026-11-14T23:37:14+01:00

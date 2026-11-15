@@ -1,0 +1,16 @@
+mas handover_merge_test {
+    agent controlled_env_agent : delayed_handover_monitor.asl
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+    agent environment_manager : context_manager.asl
+    agent handover_merge_probe : handover_merge_test.asl
+
+    workspace wks {
+        artifact env : digital_twin.EnvSensorArtifact()
+        artifact home : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store : digital_twin.HumanHistoryArtifact()
+        artifact emer_api : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

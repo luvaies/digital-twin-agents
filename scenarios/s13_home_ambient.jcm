@@ -1,0 +1,30 @@
+/*
+    Scenario s13_home_ambient — end-to-end regression test with the REAL agents.
+    Home ambient status with CO2 and temperature (decision 2).
+    See scenarios/EXPECTED.md, section G.
+*/
+
+mas scenario_s13_home_ambient {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s13_home_ambient"), mode(controlled), spo2_seq([97.0,97.0,97.0,home(1200.0,22.0),97.0,97.0,88.0,97.0,home(650.0,17.0),97.0,97.0,88.0,97.0,home(650.0,22.0),97.0,97.0,88.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}

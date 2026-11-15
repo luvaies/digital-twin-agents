@@ -1,0 +1,30 @@
+/*
+    Scenario s10_handoff — end-to-end regression test with the REAL agents.
+    B1: open alert and follow-up handed over between environments and back.
+    See scenarios/EXPECTED.md, section F.
+*/
+
+mas scenario_s10_handoff {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s10_handoff"), mode(controlled), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,goto(noncontrolled),88.0,88.0,88.0,97.0,goto(controlled),88.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}

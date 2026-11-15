@@ -1,0 +1,33 @@
+/*
+    experiment.jcm — TRL 4 Evaluation Configuration
+    -------------------------------------------------
+
+    Minimal JaCaMo application for the 1000-episode F1-score experiment.
+    Only the evaluation infrastructure runs here; production monitoring agents
+    are excluded to avoid interference with the clean experimental signal.
+
+    Data flow (N&R PEAS):
+      Environment : ExperimentFeederArtifact replays dta_input.csv
+      Sensor      : reading(type, value, precision, timestamp, "experiment")
+      Agent       : experiment_runner computes calculate_risk_score for every ep
+      Actuator    : digital_twin.log_csv writes to experiment_log.csv
+      Performance : tools/analyze_trl4.py computes TP/FP/FN → F1
+
+    Prerequisites:
+      python3 tools/generate_episodes.py   (generates dta_input.csv)
+      ./gradlew runExperiment              (runs this JCM)
+      python3 tools/analyze_trl4.py        (computes F1)
+*/
+
+mas experiment {
+
+    // No 'focus:' here — workspace events emitted before plan library loads
+    // cause a Jason NPE (im=null in deliberate()). joinWorkspace is called
+    // from inside the +!start plan body, after all plans are loaded.
+    agent experiment_runner : experiment_runner.asl
+
+    workspace wks {
+        artifact feeder : digital_twin.ExperimentFeederArtifact("dta_input.csv")
+    }
+
+}

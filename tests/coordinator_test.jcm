@@ -1,0 +1,18 @@
+/*
+    Coordinator contract tests: see tests/coordinator_test.asl.
+    Run with tests/run_tests.sh.
+*/
+mas coordinator_test {
+    agent emergency : emergency_coordinator.asl
+    // The probe plays a monitoring agent; it uses that name because the store
+    // only allows query_similar_cases to the coordinator and the monitoring agents.
+    agent controlled_env_agent : coordinator_test.asl
+
+    workspace wks {
+        artifact store    : digital_twin.HumanHistoryArtifact()
+        artifact emer_api : digital_twin.EmergencyAPIArtifact()
+        artifact non_ctrl_env : digital_twin.NonControlledEnvSensorArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

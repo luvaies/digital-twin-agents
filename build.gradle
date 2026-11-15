@@ -1,0 +1,205 @@
+/*
+   Project digital_twin_agent
+
+   Gradle build file for JaCaMo Applications
+   abril 15, 2026 - 22:21:54
+*/
+
+plugins {
+    id 'com.gradleup.shadow' version '8.3.3'
+    id 'java'
+    id 'maven-publish'
+}
+
+defaultTasks 'run'
+
+apply from: '.jcm-deps.gradle' // this file contains dependencies declared in the .jcm files
+
+version = '1.0'
+group   = 'org.jacamo'
+
+// JaCaMo 1.3.0 requires JVM 21+. Toolchain updated from 11 → 21.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    maven { url = "https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master" }
+    maven { url = "https://repo.gradle.org/gradle/libs-releases" }
+
+    //maven { url = "http://jacamo.sourceforge.net/maven2" }
+    //maven { url = "https://jade.tilab.com/maven/" }
+
+    flatDir { dirs 'lib' }
+
+    mavenCentral()
+    maven { url = "https://jitpack.io" }
+
+}
+
+dependencies {
+    implementation('org.jacamo:jacamo:1.3.0')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/env'
+            srcDir 'src/agt'
+            srcDir 'src/int'
+            srcDir 'src/java'
+        }
+        resources {
+            srcDir 'src/resources'
+        }
+    }
+}
+
+task run (type: JavaExec, dependsOn: 'classes') {
+    group       = ' JaCaMo'
+    description = 'runs the JaCaMo application'
+    def logDir = file('log')
+    doFirst {
+        logDir.mkdirs()
+    }
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args = ['digital_twin_agent.jcm']
+    // jvmArgs '-Xss15m'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+task buildJCMDeps (type: JavaExec, dependsOn: 'classes') {
+    mainClass = 'jacamo.infra.RunJaCaMoProject'
+    args = ['digital_twin_agent.jcm', '--deps']
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+task runExperiment (type: JavaExec, dependsOn: 'classes') {
+    group       = ' JaCaMo'
+    description = 'runs 5000-episode evaluation experiment (requires dta_input.csv)'
+    def logDir = file('log')
+    def inputCsv = file('dta_input.csv')
+    def baseDir = projectDir
+    doFirst {
+        logDir.mkdirs()
+        if (!inputCsv.exists()) {
+            throw new GradleException(
+                'dta_input.csv not found. Run first:\n  python3 tools/generate_episodes.py')
+        }
+    }
+    mainClass   = 'jacamo.infra.JaCaMoLauncher'
+    args = ['experiment.jcm']
+    classpath   = sourceSets.main.runtimeClasspath
+    workingDir  = projectDir
+    // Pipe child stdout/stderr directly through Gradle so output is visible
+    // immediately in the terminal (Gradle buffers by default).
+    standardOutput = System.out
+    errorOutput    = System.err
+    // Use console logging (not the Swing MASConsoleLogHandler GUI window).
+    // java.awt.headless=true prevents Swing from opening any window, forcing
+    // MASConsoleLogHandler to fail gracefully and fall back to stderr.
+    jvmArgs "-Djava.util.logging.config.file=${projectDir}/logging-experiment.properties",
+            "-Djava.awt.headless=true"
+    doLast {
+        def python = ['python3', 'tools/analyze_trl4.py', '--bootstrap'].execute(null, baseDir)
+        python.consumeProcessOutput(System.out, System.err)
+        def exitCode = python.waitFor()
+        if (exitCode != 0) {
+            throw new GradleException(
+                "analyze_trl4.py failed (exit ${exitCode}). " +
+                "Check experiment_log.csv exists and is non-empty.")
+        }
+    }
+}
+
+// End-to-end scenario demonstration with the real agents (scenarios/*.jcm).
+// Usage: ./gradlew -q runScenario -Pjcm=scenarios/s2_controlled.jcm
+task runScenario (type: JavaExec, dependsOn: 'classes') {
+    group       = ' JaCaMo'
+    description = 'runs one end-to-end scenario (-Pjcm=scenarios/<name>.jcm)'
+    def hasJcm = project.hasProperty('jcm')
+    doFirst {
+        if (!hasJcm) {
+            throw new GradleException('Missing -Pjcm=scenarios/<name>.jcm')
+        }
+    }
+    mainClass      = 'jacamo.infra.JaCaMoLauncher'
+    args = [project.findProperty('jcm') ?: '', '--log-conf', 'scenarios/logging-scenario.properties']
+    classpath      = sourceSets.main.runtimeClasspath
+    workingDir     = projectDir
+    standardOutput = System.out
+    errorOutput    = System.err
+    jvmArgs "-Djava.util.logging.config.file=${projectDir}/scenarios/logging-scenario.properties",
+            "-Djava.awt.headless=true"
+}
+
+jar {
+    duplicatesStrategy = 'exclude'
+
+    archiveBaseName = project.name
+
+    from (project.projectDir.absolutePath + '/src') {
+        include '**/*.asl'
+        include '**/*.xml'
+        include '**/*.sai'
+        include '**/*.ptl'
+        include '**/*.jcm'
+        exclude 'test'
+    }
+    from sourceSets.main.output   // main classes only (build/classes also holds the test output)
+
+    manifest {
+        attributes 'Main-Class': 'jacamo.infra.JaCaMoLauncher'
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+shadowJar {
+    doFirst {
+        copy {
+            from 'digital_twin_agent.jcm'
+            rename 'digital_twin_agent.jcm','default.jcm'
+            into layout.buildDirectory.get().asFile.absolutePath + '/jcm'
+        }
+    }
+    archiveFileName = "jacamo-${project.name}-${project.version}-all.jar" // the name must start with jacamo so that jacamo...jar is found in the classpath
+    from (project.projectDir.absolutePath + '/src') {
+        include '**/*.asl'
+        include '**/*.xml'
+        include '**/*.sai'
+        include '**/*.ptl'
+        include '**/*.jcm'
+        include '*.properties'
+        exclude 'test'
+    }
+    from sourceSets.main.output   // main classes only (build/classes also holds the test output)
+    from (layout.buildDirectory.get().asFile.absolutePath + '/jcm') {
+        include '**/*'
+    }
+    from (project.projectDir.absolutePath + '/') {
+        include '*.properties'
+    }
+
+    def runMessage = "You can run your application with: java -jar build/libs/jacamo-${project.name}-${project.version}-all.jar".toString()
+    doLast {
+        println(runMessage)
+    }
+}
+
+
+clean {
+    delete 'bin'
+    delete 'build'
+    delete 'log'
+}
+
+

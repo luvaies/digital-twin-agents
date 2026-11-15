@@ -1,0 +1,53 @@
+/*
+    digital_twin_agent
+    ---------------------------
+
+    JaCaMo Application File — Digital Twin Agent MAS
+    JaCaMo 1.3.0 / abril 15, 2026
+
+    Agents:
+      controlled_env_agent     — Monitors patients in controlled environments (home, clinic)
+      non_controlled_env_agent — Monitors patients in non-controlled environments (outdoors, public)
+      sensor_simulator         — Injects synthetic sensor readings for testing
+    environment_manager      — Tracks patient environment mode (controlled / noncontrolled)
+      emergency                — Coordinates escalation to emergency services
+
+    Environment (workspace wks):
+      env           — EnvSensorArtifact           : normalises biomarker (wearable) +
+                                                    controlled-env sensor readings
+      home          — HomeSensorArtifact           : reads fixed smart-home sensors
+                                                    (temperature, CO2, noise, light, motion)
+      non_ctrl_env  — NonControlledEnvSensorArtifact: normalises outdoor/non-controlled env readings
+      store         — HumanHistoryArtifact         : shared consolidated patient record
+      emer_api      — EmergencyAPIArtifact         : emergency coordination stub
+*/
+
+mas digital_twin_agent {
+
+    // -----------------------------------------------------------------
+    // Agents
+    // -----------------------------------------------------------------
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent sensor_simulator : sensor_simulator.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    // -----------------------------------------------------------------
+    // Environment
+    // -----------------------------------------------------------------
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+}

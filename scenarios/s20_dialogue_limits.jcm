@@ -1,0 +1,31 @@
+/*
+    Scenario s20_dialogue_limits — end-to-end demonstration with the REAL agents.
+    Same agents and artifacts as digital_twin_agent.jcm, except that
+    sensor_simulator is replaced by the deterministic scenario_driver.
+    See scenarios/EXPECTED.md.
+*/
+
+mas scenario_s20_dialogue_limits {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s20_dialogue_limits"), mode(controlled), spo2_seq([97.0,97.0,97.0,97.0,97.0,83.0,ask112(home_address),ask112_as("alert(nobody,0)","dispatcher_1",current_value),ask112_wrong_dispatcher(current_value),ask112(current_value),97.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}

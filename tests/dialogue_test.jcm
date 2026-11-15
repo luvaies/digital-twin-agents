@@ -1,0 +1,19 @@
+/*
+    Dialogue with the 112 on behalf of the patient (phase M): see
+    tests/dialogue_test.asl. Run with tests/run_tests.sh.
+*/
+mas dialogue_test {
+    // The production coordinator; the wrapper only shortens the 112 cooldown.
+    agent emergency : dialogue_coordinator.asl
+    // The probe plays a monitoring agent; it uses that name because the store
+    // only lets the monitoring agents write readings (update_record).
+    agent controlled_env_agent : dialogue_test.asl
+
+    workspace wks {
+        artifact store        : digital_twin.HumanHistoryArtifact()
+        artifact emer_api     : digital_twin.EmergencyAPIArtifact()
+        artifact non_ctrl_env : digital_twin.NonControlledEnvSensorArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

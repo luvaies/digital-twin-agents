@@ -1,0 +1,13 @@
+mas alert_peer_absent_test {
+    agent controlled_env_agent : controlled_env_agent.asl
+    agent alert_peer_absent_probe : alert_peer_absent_test.asl
+
+    workspace wks {
+        artifact env : digital_twin.EnvSensorArtifact()
+        artifact home : digital_twin.HomeSensorArtifact()
+        artifact store : digital_twin.HumanHistoryArtifact()
+        artifact emer_api : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

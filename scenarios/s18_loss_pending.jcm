@@ -1,0 +1,30 @@
+/*
+    Scenario s18_loss_pending — end-to-end regression test with the REAL agents.
+    Sensor loss with readings awaiting confirmation, then prolonged loss (decisions 7a, 7b).
+    See scenarios/EXPECTED.md, section G.
+*/
+
+mas scenario_s18_loss_pending {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s18_loss_pending"), mode(noncontrolled), pollution(30.0), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,88.0,gap(26),97.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}

@@ -1,0 +1,83 @@
+{
+ "patients": 200,
+ "traces": 200,
+ "missing": [],
+ "bad_runs": [],
+ "expected_alerts": 518,
+ "observed_alerts": 518,
+ "matched": 518,
+ "same_alert_ambient_unknown": 0,
+ "patients_identical": 200,
+ "severity": {
+  "equal": 518,
+  "raised_by_cbr": 0,
+  "other": 0,
+  "unmatched": 0
+ },
+ "cbr_raised": [],
+ "metrics_python": {
+  "controlled": {
+   "episodes": 49,
+   "detected": 49,
+   "detection_rate": 1.0,
+   "delay_mean": 19.551020408163264,
+   "delay_median": 20,
+   "fa": 39,
+   "steps_outside": 28561,
+   "fa_per_1000": 1.3654984069185252
+  },
+  "noncontrolled": {
+   "episodes": 55,
+   "detected": 55,
+   "detection_rate": 1.0,
+   "delay_mean": 18.09090909090909,
+   "delay_median": 19,
+   "fa": 37,
+   "steps_outside": 26239,
+   "fa_per_1000": 1.4101147147376043
+  },
+  "all": {
+   "episodes": 104,
+   "detected": 104,
+   "detection_rate": 1.0,
+   "delay_mean": 18.778846153846153,
+   "delay_median": 20.0,
+   "fa": 76,
+   "steps_outside": 54800,
+   "fa_per_1000": 1.3868613138686132
+  }
+ },
+ "metrics_jacamo": {
+  "controlled": {
+   "episodes": 49,
+   "detected": 49,
+   "detection_rate": 1.0,
+   "delay_mean": 19.551020408163264,
+   "delay_median": 20,
+   "fa": 39,
+   "steps_outside": 28561,
+   "fa_per_1000": 1.3654984069185252
+  },
+  "noncontrolled": {
+   "episodes": 55,
+   "detected": 55,
+   "detection_rate": 1.0,
+   "delay_mean": 18.09090909090909,
+   "delay_median": 19,
+   "fa": 37,
+   "steps_outside": 26239,
+   "fa_per_1000": 1.4101147147376043
+  },
+  "all": {
+   "episodes": 104,
+   "detected": 104,
+   "detection_rate": 1.0,
+   "delay_mean": 18.778846153846153,
+   "delay_median": 20.0,
+   "fa": 76,
+   "steps_outside": 54800,
+   "fa_per_1000": 1.3868613138686132
+  }
+ },
+ "differences": []
+}

@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\caption{DTA Bootstrap Confidence Intervals ($N=5000$ episodes, $B=1000$ resamples).
+Bootstrap resamples the fixed test set with replacement to estimate
+the sampling distribution of each metric for the deterministic DTA.
+$\Delta$F1 is the signed F1 difference (controlled minus non-controlled).}
+\label{tab:dta_bootstrap}
+\begin{tabular}{lccc}
+\hline
+Metric & Mean & Std & 95\% CI \\
+\hline
+Recall & 0.3768 & 0.0193 & [0.3384, 0.4137] \\
+F1-score & 0.4595 & 0.0192 & [0.4214, 0.4967] \\
+$\Delta$F1 & 0.1140 & 0.0382 & [0.0345, 0.1871] \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+/*
+    Scenario s9_env_unknown — end-to-end regression test with the REAL agents.
+    B4: no ambient (pm25/humidity) readings at all, so env_status stays unknown.
+    See scenarios/EXPECTED.md, section F.
+*/
+
+mas scenario_s9_env_unknown {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s9_env_unknown"), mode(noncontrolled), indoor_env(false), pollution(35.0), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,88.0,88.0,88.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}

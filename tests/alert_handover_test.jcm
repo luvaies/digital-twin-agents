@@ -1,0 +1,16 @@
+mas alert_handover_test {
+    agent controlled_env_agent : controlled_env_agent.asl
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+    agent environment_manager : context_manager.asl
+    agent alert_handover_probe : alert_handover_test.asl
+
+    workspace wks {
+        artifact env : digital_twin.EnvSensorArtifact()
+        artifact home : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store : digital_twin.HumanHistoryArtifact()
+        artifact emer_api : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

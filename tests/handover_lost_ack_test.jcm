@@ -1,0 +1,17 @@
+mas handover_lost_ack_test {
+    agent controlled_env_agent : controlled_env_agent.asl
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+    agent environment_manager : lost_ack_manager.asl
+    agent emergency : emergency_coordinator.asl
+    agent handover_lost_ack_probe : handover_lost_ack_test.asl
+
+    workspace wks {
+        artifact env : digital_twin.EnvSensorArtifact()
+        artifact home : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store : digital_twin.HumanHistoryArtifact()
+        artifact emer_api : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, tests
+}

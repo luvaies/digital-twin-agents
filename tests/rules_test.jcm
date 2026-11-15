@@ -1,0 +1,8 @@
+/*
+    Rule-level regression tests (no artifacts): see tests/rules_test.asl.
+    Run with tests/run_tests.sh.
+*/
+mas rules_test {
+    agent rules_test : rules_test.asl
+    asl-path: src/agt, tests
+}

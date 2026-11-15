@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{DTA Empirical Evaluation Metrics ($N=5000$ episodes, context-switching 15--25\,s).
+GT: probabilistic severity model [$\sigma(\beta=8,\theta=0.50)$ on latent physiology]. CI: bootstrap 95\% percentile interval ($B=1000$ resamples, $N=5000$ episodes).
+Precision is empirical.}
+\label{tab:dta_trl4}
+\begin{tabular}{lccccl}
+\hline
+Method & Prec & Recall & F1-score & 95\% CI (Recall / F1) & TP/FP/FN \\
+\hline
+DTA (all contexts) & 0.590 & 0.377 & 0.460 & [0.338,0.414] / [0.421,0.497] & 237/165/391 \\
+DTA (controlled) & 0.785 & 0.389 & 0.520 & [0.337,0.439] / [0.464,0.571] & 128/35/201 \\
+DTA (noncontrolled) & 0.456 & 0.365 & 0.405 & [0.310,0.424] / [0.351,0.461] & 109/130/190 \\
+\hline
+Baseline NEWS2 (hr$>$100 OR SpO$_2$$<$94\%) & 0.415 & 0.597 & 0.490 & --- & 375/529/253 \\
+\hline
+\multicolumn{6}{l}{\small False alarms: DTA=165 vs NEWS2=529 (+69\%)}\\
+\end{tabular}
+\end{table}

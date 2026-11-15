@@ -1,0 +1,30 @@
+/*
+    Scenario s7_trend_indeterminate — end-to-end regression test with the REAL agents.
+    A1: SpO2 97, 97, 90, 91, 88, 88 — the first 88 (trend pattern not covered by any rule) must alert.
+    See scenarios/EXPECTED.md, section F.
+*/
+
+mas scenario_s7_trend_indeterminate {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s7_trend_indeterminate"), mode(controlled), spo2_seq([97.0,97.0,90.0,91.0,88.0,88.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios
+}
