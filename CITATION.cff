@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata from this file."
 type: software
 title: "A Digital Twin Agent Architecture for Human-Centred Autonomous Systems: Definition and Proof of Concept"
-version: 1.0.0
+version: 1.1.1
 license: MIT
 # doi: to be added when the DOI is reserved
 authors:

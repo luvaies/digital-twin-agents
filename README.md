@@ -380,7 +380,7 @@ The expected results were written in `scenarios/EXPECTED.md` before each phase o
 
 The scenarios use one synthetic patient and fixed sequences. They show that the decision chain works as designed; they do not measure clinical performance, and trace timestamps are not response times.
 
-**Traces in this repository.** Only the traces of phase M and the S15 traces of phase L listed above are included. The traces of the earlier phases that [scenario_results/REPORT.md](scenario_results/REPORT.md) describes (A–L) are not, and `summary.md` was generated from the included traces, so it covers phase M only. Every trace starts with a header `# scenario=… label=… commit=<hash> dirty=<n>`: the hashes are commits of the original local development repository, which do not exist in this repository (it has a single commit); REPORT.md maps them to the phases. `src/` and `scenarios/` are byte-identical to development commit `4e03fe5`, on which the phase M traces were produced; `SHA256SUMS` lists their SHA-256 hashes (`sha256sum -c SHA256SUMS`).
+**Traces in this repository.** Only the traces of phase M and the S15 traces of phase L listed above are included. The traces of the earlier phases that [scenario_results/REPORT.md](scenario_results/REPORT.md) describes (A–L) are not, and `summary.md` was generated from the included traces, so it covers phase M only. Every trace starts with a header `# scenario=… label=… commit=<hash> dirty=<n>`: the hashes are commits of the original local development repository, which do not exist in this repository (it has a single commit); REPORT.md maps them to the phases. `src/` is byte-identical to development commit `4e03fe5`, on which the phase M traces were produced; `scenarios/` adds, in release 1.1.0, the ablation wrappers and sections N and O of EXPECTED.md (see CHANGELOG.md for the development commits of the ablation traces). `SHA256SUMS` lists the SHA-256 hashes of `src/` and `scenarios/` (`sha256sum -c SHA256SUMS`).
 
 ## How to reproduce
 
@@ -411,6 +411,16 @@ python3 scenario_results/check112.py 'Emergency services dispatched' \
 The new run is also compared with the existing three in the "Phase M: repeatability of the decisions" section of `summary.md`. Running `extract.py` without new traces regenerates the committed `summary.md` unchanged.
 
 **Laboratory evaluation, temporal experiment and cross-check.** See [Reproducing the results](#reproducing-the-results) and [Temporal experiment](#temporal-experiment): `./gradlew runExperiment` after deleting `experiment_log.csv` (5000 decisions, bootstrap B = 1000), `python3 tools/reanalysis.py .` (the single-reading rule against the logged decisions, and the 30 regenerated datasets of seeds 0–29, generated in memory and not stored), `python3 tools/temporal_experiment.py` (30 seeds × 200 patients) and `python3 tools/temporal_posthoc.py`. The JaCaMo cross-check of the temporal experiment (200 patients) is described in `tools/jacamo_crosscheck/README.md`; its traces are in `tools/jacamo_crosscheck/raw/`.
+
+## Analyses added in release 1.1.0
+
+These analyses support the revised article. `src/` is unchanged; designs and expectations were written before the runs (see CHANGELOG.md).
+
+- **Ablation in the temporal simulation.** `python3 tools/ablation_experiment.py` (all seeds and noise scenarios; `--quick` for 3 seeds, `--test` for the unit tests) writes `tools/ablation_results.md` and `.json`, starting with the reproduction of the published temporal results. Design and hypotheses: `tools/ABLATION_DESIGN.md`.
+- **Ablation on JaCaMo.** Run each wrapper scenario of `scenarios/ablation/` three times, for example `SCENARIO_TIMEOUT=600 scenarios/run_scenario.sh ablation/a1_s6_no_cbr abl_run1 < /dev/null`, and check the traces with `python3 scenarios/extract_ablation.py` against sections N and O of `scenarios/EXPECTED.md`. Results: `scenario_results/ABLATION_REPORT.md`.
+- **Properties of the formal description.** `python3 tools/check_properties.py` checks P1-P7 (`docs/PROPERTIES.md`) on every trace and writes `tools/properties_results.md`.
+- **Timing and autonomy.** `python3 tools/timing_probe.py` reads the release traces and writes `tools/timing_results.md`. The age of the reading at the alert decision comes from a field computed by the agents; the other measures come from trace log times (1 ms resolution, upper bounds of the events).
+- **Sequence diagram of S10.** `python3 tools/s10_sequence.py` regenerates `docs/s10_sequence.tex` from the trace; `docs/s10_sequence.pdf` is the compiled figure.
 
 ## Notes for readers of the article
 
@@ -473,7 +483,8 @@ digital_twin_agent/
 ├── THRESHOLDS.md                # Origin of every threshold and parameter
 ├── CHANGELOG.md
 ├── TESTING.md
-├── SHA256SUMS                   # SHA-256 of src/ and scenarios/ (development commit 4e03fe5)
+├── docs/                        # Properties P1-P7 and the S10 sequence diagram (v1.1.0)
+├── SHA256SUMS                   # SHA-256 of src/ and scenarios/
 ├── CITATION.cff, .zenodo.json   # Citation and archive metadata
 └── LICENSE
 ```

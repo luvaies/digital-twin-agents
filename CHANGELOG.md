@@ -6,6 +6,23 @@ the development repository; its commit identifiers are recorded in the traces
 and mapped to the phases in
 [scenario_results/REPORT.md](scenario_results/REPORT.md).
 
+## 1.1.1 (2026-12-03): release metadata
+
+Same code, data, traces and results as 1.1.0. Release 1.1.0 was published
+with the metadata of 1.0.0 (`.zenodo.json`, `CITATION.cff` and `README.md`),
+so its Zenodo record showed version 1.0.0 and its README did not describe
+the new analyses.
+
+### Fixed
+
+- `.zenodo.json` and `CITATION.cff`: version 1.1.1 and description of the
+  analyses added in 1.1.0.
+- `README.md`: section "Analyses added in release 1.1.0" and the note on
+  `SHA256SUMS`.
+- Removed `zenodo.json`, `CITATION (1).cff` and `README (1).md`, copies of
+  the metadata committed by mistake in 1.1.0 instead of replacing the
+  original files.
+
 ## 1.1.0 (2026-12-03): analyses of the revised article
 
 `src/` is byte-identical to release 1.0.0 (development commit `4e03fe5`).
