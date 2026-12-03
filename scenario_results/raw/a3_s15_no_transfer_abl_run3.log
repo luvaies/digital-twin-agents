@@ -1,0 +1,349 @@
+# scenario=ablation/a3_s15_no_transfer label=abl_run3 commit=c15cd41 dirty=0
+# started=2026-12-02T13:12:02+01:00
+Runtime Services (RTS) is running at 127.0.1.1:40133
+Agent mind inspector is running at http://127.0.1.1:3272
+CArtAgO Http Server running on http://127.0.1.1:3273
+13:12:03.458 [jacamo.platform.Cartago] INFORMACIÓN Workspace wks created.
+13:12:03.466 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] Artifact initialised.
+13:12:03.466 [jacamo.platform.Cartago] INFORMACIÓN artifact emer_api: digital_twin.EmergencyAPIArtifact() at wks created.
+13:12:03.468 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Artifact initialised (15 s expected period, timeout 3 periods).
+13:12:03.468 [jacamo.platform.Cartago] INFORMACIÓN artifact non_ctrl_env: digital_twin.NonControlledEnvSensorArtifact() at wks created.
+13:12:03.469 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] Initialized. Biomarkers: [glucose, spo2, hr]  Env types: [pm25, humidity, temperature, co2, noise, light, motion, pollution, humidity_outdoor, air_quality_index]
+13:12:03.469 [jacamo.platform.Cartago] INFORMACIÓN artifact store: digital_twin.HumanHistoryArtifact() at wks created.
+13:12:03.470 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Artifact initialised (home ambient + wearable).
+13:12:03.471 [jacamo.platform.Cartago] INFORMACIÓN artifact env: digital_twin.EnvSensorArtifact() at wks created.
+13:12:03.472 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Artifact initialised (temperature, CO2, noise, light, motion).
+13:12:03.472 [jacamo.platform.Cartago] INFORMACIÓN artifact home: digital_twin.HomeSensorArtifact() at wks created.
+13:12:03.487 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] SCENARIO s15_intensive starting
+13:12:03.488 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] [ABLATION A3] wrapper installed: hand-over sends an empty state
+13:12:03.489 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] [ABLATION A3] wrapper installed: hand-over sends an empty state
+13:12:03.490 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ACTIVE: patient perceived in controlled (transition 0).
+13:12:03.491 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Emergency coordinator initialized with TRIAGE system.
+13:12:03.491 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Severity levels: CRITICAL → URGENT → WARNING → MONITOR; sensor loss handled separately
+13:12:03.491 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment: controlled
+13:12:03.492 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment manager started.
+13:12:03.492 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] 
+*************************************************************
+To trigger a context transition, use: !force_transition(NewEnvironment)
+Example: !force_transition(noncontrolled)
+Example: !force_transition(controlled)
+*************************************************************
+
+13:12:03.494 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INACTIVE: patient perceived in controlled (transition 0).
+13:12:03.496 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN 
+[CTRL-ENV] *************************************************************
+[CTRL-ENV] Starting patient monitoring in CONTROLLED environment...
+[CTRL-ENV] *************************************************************
+13:12:03.498 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Patient safety monitoring cycle initialised.
+13:12:03.498 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Degradation and recovery are event-driven (sensor_status/2 and the ambient sensor status percepts).
+13:12:03.499 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment updated to: controlled
+13:12:03.499 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Insufficient history for threshold personalisation (need n>=10 per marker).
+13:12:03.499 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN 
+[NON-CTRL-ENV] *************************************************************
+[NON-CTRL-ENV] Starting patient monitoring in NON-CONTROLLED environment...
+[NON-CTRL-ENV] Using conservative thresholds and multi-reading confirmation.
+[NON-CTRL-ENV] *************************************************************
+
+13:12:03.501 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Patient safety monitoring cycle initialised.
+13:12:03.501 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment updated to: controlled
+13:12:03.501 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Degradation and recovery are event-driven (sensor_status/2 and the ambient sensor status percepts).
+13:12:03.502 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Insufficient history for threshold personalisation (need n>=15 per marker).
+13:12:03.506 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Patient environment: controlled (transition 0)
+13:12:03.509 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Environment updated to: controlled
+13:12:03.509 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ACTIVE: patient perceived in controlled (transition 0).
+13:12:03.510 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INACTIVE: patient perceived in controlled (transition 0).
+13:12:03.510 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Environment updated to: controlled (sensors OUT OF range)
+13:12:05.495 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] sensor period 2000 ms for every sensor
+13:12:05.496 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] requesting transition to noncontrolled
+13:12:05.496 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Manual transition requested to: noncontrolled
+13:12:05.499 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] SpO2 trend at transition (last 5 readings): []
+13:12:05.499 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment: noncontrolled
+13:12:05.500 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Patient environment: noncontrolled (transition 1)
+13:12:05.501 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Environment updated to: noncontrolled
+13:12:05.501 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] INACTIVE: patient perceived in noncontrolled (transition 1).
+13:12:05.502 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] ACTIVE: patient perceived in noncontrolled (transition 1).
+13:12:05.502 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Environment updated to: noncontrolled (sensors IN range)
+13:12:05.505 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment updated to: noncontrolled
+13:12:05.505 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] [ABLATION A3] Hand-over 1 to non_controlled_env_agent: EMPTY state sent; local state discarded: open alerts=[] follow-ups=[] intensive monitoring=[] history of 3 biomarkers
+13:12:05.505 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Took over monitoring: open alerts=[] follow-ups=[] intensive monitoring=[] history transferred for 0 biomarkers
+13:12:06.997 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 1 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:07.001 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 1 pollution=30
+13:12:07.002 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:07.003 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:07.003 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:07.008 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+13:12:07.008 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | environment       |
+13:12:07.008 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+13:12:07.009 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:07.010 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:07.010 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:07.011 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:07.012 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment -> status=good current=[(pollution = 30),(humidity_outdoor = 62)] missing=[]
+13:12:07.012 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+13:12:07.012 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | mean     | n     | environment       |
+13:12:07.012 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+13:12:07.012 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    1 | environment=noncontrolled |
+13:12:07.017 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    1 | environment=noncontrolled |
+13:12:07.017 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    1 | environment=noncontrolled |
+13:12:08.020 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 2 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:08.021 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 2 pollution=30
+13:12:08.022 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:08.022 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:08.022 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:08.023 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:08.023 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:08.024 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    2 | environment=noncontrolled |
+13:12:08.024 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:08.025 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    2 | environment=noncontrolled |
+13:12:08.025 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:08.026 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    2 | environment=noncontrolled |
+13:12:09.028 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 3 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:09.029 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 3 pollution=30
+13:12:09.030 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:09.030 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:09.031 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:09.031 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:09.031 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:09.031 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    3 | environment=noncontrolled |
+13:12:09.032 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:09.032 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:09.032 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    3 | environment=noncontrolled |
+13:12:09.035 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    3 | environment=noncontrolled |
+13:12:10.037 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 4 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:10.039 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 4 pollution=30
+13:12:10.040 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:10.040 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:10.041 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:10.041 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:10.042 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    4 | environment=noncontrolled |
+13:12:10.042 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:10.043 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    4 | environment=noncontrolled |
+13:12:10.044 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:10.044 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    4 | environment=noncontrolled |
+13:12:10.044 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:10.504 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Hand-over 1 to non_controlled_env_agent confirmed (noncontrolled).
+13:12:11.046 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 5 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:11.047 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 5 pollution=30
+13:12:11.047 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:11.048 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:11.048 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:11.048 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:11.049 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:11.049 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  100,00 | n=    5 | environment=noncontrolled |
+13:12:11.050 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:11.050 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    5 | environment=noncontrolled |
+13:12:11.051 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    5 | environment=noncontrolled |
+13:12:11.051 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:11.725 [digital_twin.RangedSensorArtifact] ADVERTENCIA [non_ctrl_env] Timeout for sensor temperature (no reading for more than 3 x 2000 ms)
+13:12:11.725 [digital_twin.RangedSensorArtifact] ADVERTENCIA [non_ctrl_env] Timeout for sensor air_quality_index (no reading for more than 3 x 2000 ms)
+13:12:12.053 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 6 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:12.055 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 6 pollution=30
+13:12:12.056 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:12.057 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:12.057 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:12.057 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:12.058 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:12.059 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  120,00 | n=    6 | environment=noncontrolled |
+13:12:12.060 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    6 | environment=noncontrolled |
+13:12:12.062 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:12.063 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    6 | environment=noncontrolled |
+13:12:12.064 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:12.067 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose - reading #1 of 3 required. Awaiting confirmation.
+13:12:13.064 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 7 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:13.066 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 7 pollution=30
+13:12:13.066 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:13.066 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:13.066 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:13.066 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:13.067 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:13.067 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:13.068 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  134,29 | n=    7 | environment=noncontrolled |
+13:12:13.068 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:13.068 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose - reading #2 of 3 required. Awaiting confirmation.
+13:12:13.068 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    7 | environment=noncontrolled |
+13:12:13.070 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    7 | environment=noncontrolled |
+13:12:14.071 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 8 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:14.072 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 8 pollution=30
+13:12:14.073 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:14.073 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:14.073 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:14.074 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:14.074 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:14.075 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:14.075 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  145,00 | n=    8 | environment=noncontrolled |
+13:12:14.075 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:14.076 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    8 | environment=noncontrolled |
+13:12:14.077 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    8 | environment=noncontrolled |
+13:12:14.078 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose confirmed after 3 readings. Escalating.
+13:12:14.080 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert state for glucose: open at tier 1
+13:12:14.080 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] ALERT glucose value=220 environment=noncontrolled env=good conf=0.5369606519674015 staleness=5.0E-5min id=alert(non_controlled_env_agent,1796213523484) trend=available ambient=available | RiskScore=0.467 (warning)
+13:12:14.081 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  ALERT received: patient=patient_001 marker=glucose value=220 environment=noncontrolled conf=0.5369606519674015 | RiskScore=0.467 (warning) id=alert(non_controlled_env_agent,1796213523484)
+13:12:14.082 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert alert(non_controlled_env_agent,1796213523484) accepted by the coordinator
+13:12:14.082 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  WARNING: glucose=220 borderline condition
+13:12:14.084 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Final severity: WARNING (threshold=warning, risk=warning, score=0.467)
+13:12:14.088 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] CBR: no resolved episodes yet — cold start, severity unchanged.
+13:12:14.089 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  WARNING PROTOCOL: Notifying family/caregiver (RiskScore=0.467)
+13:12:14.092 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] store_episode | id=0 | patient=patient_001 | glucose=220,0 | noncontrolled/good | risk=0,467(warning) | action=notify_family
+13:12:14.094 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] ℹ️  WARNING - FAMILY NOTIFICATION
+  Patient: patient_001
+  Biomarker: glucose = 220,00
+  Environment: noncontrolled
+  Confidence: 0,54
+  Action: Monitor patient, check-in recommended
+  History: [reading(220,0.8075,1796213534075,wearable),reading(220,0.8075,1796213533067,wearable),reading(220,0.8075,1796213532059,wearable),reading(100,0.8075,1796213531049,wearable),reading(100,0.8075,1796213530042,wearable)]
+13:12:14.095 [digital_twin.EmergencyAPIArtifact] INFORMACIÓN [EmergencyAPI] 📱 Family/caregiver notified for glucose
+13:12:14.096 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Family acknowledgment received for glucose
+13:12:14.096 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Intensive monitoring of glucose requested to non_controlled_env_agent (until cancelled with !cancel_intensive_monitoring(glucose))
+13:12:14.097 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INTENSIVE MONITORING of glucose ACTIVE (requested by emergency): one reading beyond a threshold is enough to alert where confirmations are required; until cancelled.
+13:12:14.097 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=0 | outcome=no_data
+13:12:14.098 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert alert(non_controlled_env_agent,1796213523484) completed by the coordinator: action=notify_family episode=0
+13:12:14.098 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 0 ack recorded for glucose (patient outcome pending follow-up)
+13:12:14.098 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Follow-up started for episode 0 (glucose)
+13:12:15.078 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 9 spo2=97 hr=75 glucose=150 pm25=12 humidity=55 co2=650 temperature=22
+13:12:15.080 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 9 pollution=30
+13:12:15.080 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:15.080 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:15.081 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:15.081 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:15.081 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:15.082 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:15.082 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  150,00 | mean=  145,56 | n=    9 | environment=noncontrolled |
+13:12:15.083 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:15.083 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+13:12:15.084 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | mean     | n     | environment       |
+13:12:15.084 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+----------+-------+-------------------+
+13:12:15.084 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=    9 | environment=noncontrolled |
+13:12:15.084 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=    9 | environment=noncontrolled |
+13:12:15.084 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Alert for glucose closed: value 150 back in normal range.
+13:12:15.085 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Episode 0 outcome: improved (glucose, after 0 follow-up readings)
+13:12:15.085 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=0 | outcome=improved
+13:12:15.086 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 0 outcome recorded: improved (from non_controlled_env_agent)
+13:12:16.085 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] GOTO controlled before step 10
+13:12:16.086 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Manual transition requested to: controlled
+13:12:16.087 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] SpO2 trend at transition (last 5 readings): [97,97,97,97,97]
+13:12:16.088 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment: controlled
+13:12:16.089 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Patient environment: controlled (transition 2)
+13:12:16.090 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] ACTIVE: patient perceived in controlled (transition 2).
+13:12:16.091 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Environment updated to: controlled
+13:12:16.090 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] INACTIVE: patient perceived in controlled (transition 2).
+13:12:16.091 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Environment updated to: controlled (sensors OUT OF range)
+13:12:16.093 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment updated to: controlled
+13:12:16.093 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] [ABLATION A3] Hand-over 2 to controlled_env_agent: EMPTY state sent; local state discarded: open alerts=[] follow-ups=[] intensive monitoring=[glucose] history of 3 biomarkers
+13:12:16.094 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Took over monitoring: open alerts=[] follow-ups=[] intensive monitoring=[] history transferred for 0 biomarkers
+13:12:16.094 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment -> status=unknown current=[(pollution = 30)] missing=[humidity_outdoor]
+13:12:17.587 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] GOTO noncontrolled before step 10
+13:12:17.587 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Manual transition requested to: noncontrolled
+13:12:17.588 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] SpO2 trend at transition (last 5 readings): [97,97,97,97,97]
+13:12:17.588 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Environment: noncontrolled
+13:12:17.589 [digital_twin.EnvSensorArtifact] INFORMACIÓN [EnvSensor] Patient environment: noncontrolled (transition 3)
+13:12:17.590 [digital_twin.HomeSensorArtifact] INFORMACIÓN [HomeSensor] Environment updated to: noncontrolled
+13:12:17.590 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] ACTIVE: patient perceived in noncontrolled (transition 3).
+13:12:17.591 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] Environment updated to: noncontrolled (sensors IN range)
+13:12:17.591 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] INACTIVE: patient perceived in noncontrolled (transition 3).
+13:12:17.594 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] Environment updated to: noncontrolled
+13:12:17.594 [jason.asSemantics.TransitionSystem.controlled_env_agent] INFORMACIÓN [CTRL-ENV] [ABLATION A3] Hand-over 3 to non_controlled_env_agent: EMPTY state sent; local state discarded: open alerts=[] follow-ups=[] intensive monitoring=[] history of 3 biomarkers
+13:12:17.595 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Took over monitoring: open alerts=[] follow-ups=[] intensive monitoring=[] history transferred for 0 biomarkers
+13:12:19.088 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 10 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:19.089 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 10 pollution=30
+13:12:19.090 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:19.090 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:19.090 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:19.090 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:19.091 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:19.091 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  153,00 | n=   10 | environment=noncontrolled |
+13:12:19.091 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose - reading #1 of 3 required. Awaiting confirmation.
+13:12:19.092 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:19.092 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:19.092 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Environment -> status=good current=[(pollution = 30),(humidity_outdoor = 62)] missing=[]
+13:12:19.092 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   10 | environment=noncontrolled |
+13:12:19.094 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   10 | environment=noncontrolled |
+13:12:20.095 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 11 spo2=97 hr=75 glucose=150 pm25=12 humidity=55 co2=650 temperature=22
+13:12:20.097 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 11 pollution=30
+13:12:20.097 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:20.097 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:20.098 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:20.098 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:20.098 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:20.098 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:20.098 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:20.098 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  150,00 | mean=  152,73 | n=   11 | environment=noncontrolled |
+13:12:20.100 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   11 | environment=noncontrolled |
+13:12:20.101 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   11 | environment=noncontrolled |
+13:12:21.092 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Hand-over 2 to controlled_env_agent confirmed (controlled).
+13:12:21.102 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] CANCEL intensive monitoring of glucose before step 12
+13:12:21.102 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Operator cancels intensive monitoring of glucose
+13:12:21.603 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 12 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:21.605 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 12 pollution=30
+13:12:21.606 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:21.607 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:21.607 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:21.607 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:21.610 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:21.611 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose - reading #1 of 3 required. Awaiting confirmation.
+13:12:21.611 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  158,33 | n=   12 | environment=noncontrolled |
+13:12:21.611 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:21.612 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   12 | environment=noncontrolled |
+13:12:21.612 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:21.612 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   12 | environment=noncontrolled |
+13:12:22.593 [jason.asSemantics.TransitionSystem.environment_manager] INFORMACIÓN [ENV-MGR] Hand-over 3 to non_controlled_env_agent confirmed (noncontrolled).
+13:12:22.613 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 13 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:22.765 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 13 pollution=30
+13:12:22.766 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:22.766 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:22.767 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | op           | type               | value    | environment       |
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] +--------------+--------------------+----------+-------------------+
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:22.767 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:22.767 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  163,08 | n=   13 | environment=noncontrolled |
+13:12:22.768 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:22.768 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose - reading #2 of 3 required. Awaiting confirmation.
+13:12:22.769 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   13 | environment=noncontrolled |
+13:12:22.770 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   13 | environment=noncontrolled |
+13:12:23.732 [digital_twin.RangedSensorArtifact] ADVERTENCIA [non_ctrl_env] Timeout for sensor temperature (no reading for more than 3 x 2000 ms)
+13:12:23.732 [digital_twin.RangedSensorArtifact] ADVERTENCIA [non_ctrl_env] Timeout for sensor air_quality_index (no reading for more than 3 x 2000 ms)
+13:12:23.771 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 14 spo2=97 hr=75 glucose=220 pm25=12 humidity=55 co2=650 temperature=22
+13:12:23.772 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 14 pollution=30
+13:12:23.773 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:23.773 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:23.773 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:23.773 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:23.773 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:23.774 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  220,00 | mean=  167,14 | n=   14 | environment=noncontrolled |
+13:12:23.774 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] High glucose confirmed after 3 readings. Escalating.
+13:12:23.774 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:23.774 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   14 | environment=noncontrolled |
+13:12:23.775 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert state for glucose: open at tier 1
+13:12:23.775 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] ALERT glucose value=220 environment=noncontrolled env=good conf=0.536978550357494 staleness=1.6666666666666667E-5min id=alert(non_controlled_env_agent,1796213523485) trend=available ambient=available | RiskScore=0.467 (warning)
+13:12:23.775 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:23.775 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  ALERT received: patient=patient_001 marker=glucose value=220 environment=noncontrolled conf=0.536978550357494 | RiskScore=0.467 (warning) id=alert(non_controlled_env_agent,1796213523485)
+13:12:23.775 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  WARNING: glucose=220 borderline condition
+13:12:23.775 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert alert(non_controlled_env_agent,1796213523485) accepted by the coordinator
+13:12:23.775 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Final severity: WARNING (threshold=warning, risk=warning, score=0.467)
+13:12:23.775 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   14 | environment=noncontrolled |
+13:12:23.776 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] CBR: only 1 matching cases for glucose (need 3) — keeping warning
+13:12:23.776 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] ⚠️  WARNING: Family already notified, continuing monitoring (RiskScore=0.467)
+13:12:23.776 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] store_episode | id=1 | patient=patient_001 | glucose=220,0 | noncontrolled/good | risk=0,467(warning) | action=monitor
+13:12:23.777 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Alert alert(non_controlled_env_agent,1796213523485) completed by the coordinator: action=monitor episode=1
+13:12:23.777 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Follow-up started for episode 1 (glucose)
+13:12:24.776 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 15 spo2=97 hr=75 glucose=100 pm25=12 humidity=55 co2=650 temperature=22
+13:12:24.778 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STEP 15 pollution=30
+13:12:24.778 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE pollution            value=  30,00 precision=0,49 (degraded from 0,65)
+13:12:24.778 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Environmental data updated: pollution=30
+13:12:24.778 [digital_twin.NonControlledEnvSensorArtifact] INFORMACIÓN [NonCtrlEnvSensor] UPDATE humidity_outdoor     value=  62,00 precision=0,49 (degraded from 0,65)
+13:12:24.778 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=pollution          | value=   30,00 | environment=noncontrolled |
+13:12:24.779 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: pollution=30 (precision=0.48750000000000004)
+13:12:24.779 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_env    | type=humidity_outdoor   | value=   62,00 | environment=noncontrolled |
+13:12:24.779 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=glucose            | value=  100,00 | mean=  162,67 | n=   15 | environment=noncontrolled |
+13:12:24.779 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [NON-CTRL-ENV] Non-controlled sensor: humidity_outdoor=62 (precision=0.48750000000000004)
+13:12:24.780 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Alert for glucose closed: value 100 back in normal range.
+13:12:24.780 [jason.asSemantics.TransitionSystem.non_controlled_env_agent] INFORMACIÓN [non_controlled_env_agent] Episode 1 outcome: improved (glucose, after 0 follow-up readings)
+13:12:24.780 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=hr                 | value=   75,00 | mean=   75,00 | n=   15 | environment=noncontrolled |
+13:12:24.780 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] update_outcome | id=1 | outcome=improved
+13:12:24.781 [jason.asSemantics.TransitionSystem.emergency] INFORMACIÓN [EMERG] Episode 1 outcome recorded: improved (from non_controlled_env_agent)
+13:12:24.781 [digital_twin.HumanHistoryArtifact] INFORMACIÓN [HHA] | update_record | type=spo2               | value=   97,00 | mean=   97,00 | n=   15 | environment=noncontrolled |
+13:12:25.782 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] END steps=15
+13:12:29.783 [jason.asSemantics.TransitionSystem.scenario_driver] INFORMACIÓN [DRIVER] STOP
+# exit=0 finished=2026-12-02T13:12:30+01:00

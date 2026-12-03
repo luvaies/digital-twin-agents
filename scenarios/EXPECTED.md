@@ -748,3 +748,467 @@ Exit 0, no exceptions and no inapplicable plans; no `QUERY DROPPED` line.
   §L documented as order-dependent: S10 step 11 and S15 step 10.
 - The laboratory evaluation (`./gradlew runExperiment`) gives the same 5000
   decisions as the committed `experiment_log.csv`.
+
+## N. Ablations (2026-12)
+
+*Written 2026-12-02, before any ablation run, from reading the code only.*
+Code: the release code (`src/` unchanged since `53ae9eb`, v1.0.0) plus the
+wrappers in `scenarios/ablation/`, committed together with this section. Each
+ablation is a wrapper in the style of `tests/*.asl`: the production agent is
+included unchanged and the ablated plan is added at the beginning of the plan
+library (`.add_plan(…, self, begin)`) by an initial goal, so it is selected
+before the production plan. Each run uses the driver beliefs of its base
+scenario unchanged (same readings, same order). Five runs, three times each
+(label `abl_run1`–`abl_run3`), each in a new JVM, from a clean working tree:
+
+| Run | Ablation | Base scenario | Wrapped agents |
+|---|---|---|---|
+| `a1_s6_no_cbr` | A1 no CBR | S6 `s6_cbr_escalation` | `emergency` |
+| `a2_s4b_no_ambient` | A2 no ambient context | S4b `s4b_combined_88` | both monitors, `emergency` |
+| `a2_s17_no_ambient` | A2 no ambient context | S17 `s17_combined_after_doctor` | both monitors, `emergency` |
+| `a3_s10_no_transfer` | A3 no state transfer | S10 `s10_handoff` | both monitors |
+| `a3_s15_no_transfer` | A3 no state transfer | S15 `s15_intensive` | both monitors |
+
+Run with `scenarios/run_scenario.sh ablation/<run> abl_run<k>`; the trace is
+`scenario_results/raw/<run>_abl_run<k>.log`. Checked by
+`scenarios/extract_ablation.py`.
+
+**Definitions of the ablations.**
+
+- **A1 (no CBR).** `+!cbr_adjust` is replaced by a plan that leaves the model
+  severity (threshold and risk score, `resolve_final_severity`) unchanged and
+  prints `[EMERG] [ABLATION A1] CBR adjustment skipped for alert <id> (<b>):
+  severity kept <s>`. Episodes are still stored and their outcomes recorded;
+  the case base is never queried.
+- **A2 (no ambient context).** Two parts, both needed because the ambient
+  context reaches the decisions by two independent paths:
+  (a) monitors: the ambient status stays `unknown` for the whole run (the
+  production rules still compute good/bad, the wrapper does not adopt it and
+  prints `[<tag>] [ABLATION A2] ambient status <S> not used` when the
+  computed status changes to good or bad). **Choice:** `unknown` rather than
+  removing the environment term, because `unknown` is an existing production
+  state (no current ambient reading; risk scored with the penalty of `bad`
+  per §H, confidence without the ambient factor) and needs no change of
+  weights; removing the term would mean changing `risk_weight/3` and
+  redistributing its 0.20–0.30, i.e. a re-tuning (rule 3). Consequence, stated
+  beforehand: without ambient data the risk is scored as in a bad ambient, so
+  A2 makes the agents' risk score more conservative, never less.
+  (b) coordinator: the outdoor readings `pollution` and `air_quality_index`
+  are not recorded (`last_nonctrl_env/3` never exists), which is the
+  production state before the first pollution reading; the coordinator prints
+  `[EMERG] [ABLATION A2] <type> reading ignored` once per type. The
+  combined-factors rule is still evaluated and takes its "no escalation" plan.
+  Without (b), S4b and S17 would keep their 112 escalation, which reads the
+  pollution value directly and not the agents' ambient status.
+- **A3 (no state transfer at hand-over).** The outgoing monitor runs the
+  production `+!hand_over` (same guards, same discarding of its local state)
+  but sends `state([], [], [], [], [])`: open alerts, follow-ups, history,
+  intensive monitoring and alert references are lost. Instead of the
+  production line `Hand-over to <peer>: …` it prints
+  `[<tag>] [ABLATION A3] Hand-over <seq> to <peer>: EMPTY state sent; local
+  state discarded: open alerts=… follow-ups=… intensive monitoring=… history
+  of <n> biomarkers`. The incoming monitor is production code: it merges the
+  empty state, prints `Took over monitoring: … history transferred for 0
+  biomarkers` and confirms to the manager. Note: the scenarios that start
+  outdoors (S4b, S15, S17) begin with a hand-over controlled →
+  non-controlled before step 1; in S15 that is the first of three A3
+  hand-overs.
+
+**Proof that the ablated plan ran** (checked in every run):
+
+| Run | Install lines | Lines proving the ablated plan executed |
+|---|---|---|
+| A1 S6 | `[EMERG] [ABLATION A1] wrapper installed` × 1 | `[ABLATION A1] CBR adjustment skipped` × 8, one per coordinator alert (steps 6, 7, 131, 132, 256, 257, 381, 382), before the `store_episode` of that alert; no `[EMERG] CBR` line |
+| A2 S4b | `[ABLATION A2] wrapper installed` × 3 (CTRL-ENV, NON-CTRL-ENV, EMERG) | `[NON-CTRL-ENV] [ABLATION A2] ambient status bad not used` × 1 (step 1); `[EMERG] [ABLATION A2] pollution reading ignored` × 1 (step 1); no `Environment -> status=` and no `Environmental data updated` line |
+| A2 S17 | as S4b | `[NON-CTRL-ENV] … ambient status good not used` (step 1) and `… ambient status bad not used` (step 10, pollution 60); `pollution reading ignored` × 1 (step 1); no `Environment -> status=` and no `Environmental data updated` line |
+| A3 S10 | `[ABLATION A3] wrapper installed` × 2 | `[ABLATION A3] Hand-over <seq> … EMPTY state sent` at **every** hand-over: 1 from CTRL-ENV, 2 from NON-CTRL-ENV; every `Took over monitoring` line ends `history transferred for 0 biomarkers`; no production `Hand-over to` line |
+| A3 S15 | as S10 | `[ABLATION A3] Hand-over … EMPTY state sent` × 3: 1 CTRL-ENV (start), 2 NON-CTRL-ENV, 3 CTRL-ENV; 3 `Took over monitoring … for 0 biomarkers`; no production `Hand-over to` line |
+
+*Note added 2026-12-02, after the `abl_run1`–`abl_run3` runs (the rows above
+are unchanged).* The A2 rows were wrong about the **number** of "ambient
+status <S> not used" lines: the line appears at every ambient reading whose
+recomputation gives good or bad (S4b: 1 at step 1, then 2 per step; S17: the
+same, `good` up to step 9 and `bad` from step 10), not only when the value
+changes. Cause, in the wrapper (`a2_ambient_unknown.asl`): the plan meant to
+stay silent on a repeated value (`@ablation_a2_same`) was added first and the
+printing plan (`@ablation_a2_suppress`) second, both with
+`.add_plan(…, begin)`, so the printing plan ended up first and, its context
+also holding, is always selected. The ablation itself is not affected:
+`env_status` stayed `unknown` in every run (no `Environment -> status=` line,
+every alert `env=unknown`). The wrapper is left as it was run.
+`extract_ablation.py` keeps the original check (it fails) and adds the
+corrected one: one or more lines per step, with `bad` at every step in S4b and
+`good` (steps 1–9) / `bad` (steps 10–13) in S17.
+
+An install line that appears after the first use of the plan, or a
+production line that the wrapper replaces (`[EMERG] CBR…` in A1,
+`Environment -> status=` or `Environmental data updated` in A2, `Hand-over
+to` in A3), means the ablation did not apply to that run: the run is then
+invalid, not a result.
+
+### A1 — S6 without CBR (`a1_s6_no_cbr`)
+
+Same readings as §E (controlled; 88 at 6, 131, 256, 381; 83 one step later;
+97 after each). Cycles 1–3 are decided as in §E: the CBR only kept the
+severity there ("cold start", "only N matching cases"), so removing it
+changes nothing but the CBR lines.
+
+| Step | Alert | Severity (stored) | Action | Episode |
+|---|---|---|---|---|
+| 6 | 88, tier 1 | urgent | call_doctor | 0 |
+| 7 | 83, tier 2 | critical | call_112 (`dispatcher_1`) | 1 |
+| 131 | 88 | urgent | call_doctor | 2 |
+| 132 | 83 | critical | 112 in cooldown → notify_family | 3 |
+| 256 | 88 | urgent | call_doctor | 4 |
+| 257 | 83 | critical | notify_family | 5 |
+| **381** | 88 | **urgent** (§E: critical by CBR) | **call_doctor** (last doctor call at 256, ≈125 s > 120 s) | 6 `urgent`/`call_doctor` |
+| **382** | 83 | critical | **call_112** (`dispatcher_2`): the last 112 call was at step 7, ≈375 s > 300 s | 7 `critical`/`call_112` |
+
+- Outcomes unchanged: 0 worsened (7), 1 improved (8), 2 worsened (132),
+  3 improved (133), 4 worsened (257), 5 improved (258), 6 worsened (382),
+  7 improved (383). Tiers and closures unchanged.
+- Effect of the CBR measured by this run: in cycle 4 the 112 call is made at
+  the 83 reading (step 382) instead of the 88 reading (step 381), one step
+  (≈1 s) later, and the doctor is called at 381. The number of 112 calls is
+  the same (2). This depends on the scenario: the 112 cooldown had expired
+  by step 382; with an 83 that did not come, there would be no 112 call.
+
+§M checks of S6 (6): expected PASS — tiers and closures; episode outcomes;
+`[§M proxy]` 2 × CALLER/112/DISPATCHER with `dispatcher_1`, `dispatcher_2`.
+Expected **FAIL** — "triage per alert" (381 urgent doctor, 382 critical 112),
+"CBR: cold, 0, 1, …, ESCALATE …" (no CBR line at all), "episode 6 stored as
+critical / call_112" (urgent / call_doctor).
+
+### A2 — S4b without ambient context (`a2_s4b_no_ambient`)
+
+Non-controlled from before step 1, pollution 65 every step; 97 × 5, 88 × 7.
+
+- Step 1: the non-controlled ambient would be `bad` (pollution 65 > 50):
+  "ambient status bad not used"; `env_status` stays `unknown`. The coordinator
+  ignores the pollution reading ("pollution reading ignored", once).
+- Steps 6–8: "Low SpO2 - reading #1 of 3", #2, confirmed (confirmation does
+  not depend on the ambient); ALERT spo2 88 at step 8, tier 1,
+  **`env=unknown`**, trend available (stable abnormal), **R = 0.605
+  (urgent)**: the same score as with `bad` (§H). `conf` without the ambient
+  factor (not asserted).
+- Coordinator, step 8: threshold urgent → final urgent; CBR cold start;
+  call_doctor; "COMBINED FACTORS: Low SpO2 in non-controlled environment"
+  (SpO2 88 < 92, outdoors) but **no "ESCALATING TO CRITICAL" and no 112
+  call** (no pollution value). Episode 0 stored `urgent`/`call_doctor`,
+  context `noncontrolled/unknown`; **no `update_episode`**; no CALLER or
+  DISPATCHER line.
+- Steps 9–11: follow-up; episode 0 `stable` at step 11. Step 12: no alert.
+- API calls: doctor (8) only.
+
+§M checks of S4b (10): expected PASS — no alert from the controlled agent;
+"ack does not close the alert"; ack for the episode just stored; patient ids;
+follow-up for every episode; outcomes `[(0, stable, 11)]`; CBR `['cold
+start']`. Expected **FAIL** — "alerts at step 8 … env=bad, R = 0.605"
+(env=unknown; R unchanged); "urgent → call_doctor → COMBINED FACTORS →
+ESCALATING (65) → call_112" (no escalation); `[§M proxy]` 1 × 112 (none).
+
+### A2 — S17 without ambient context (`a2_s17_no_ambient`)
+
+Non-controlled, pollution 30, then 60 from step 10; 97 × 5, 88 × 3, 97,
+88 × 3, 97.
+
+- Step 1: "ambient status good not used"; step 10: "ambient status bad not
+  used". Pollution ignored by the coordinator.
+- Step 8: ALERT after 3 confirmations, **`env=unknown`, R = 0.605
+  (urgent)** (§G: good, 0.563 warning). Final severity urgent in both cases
+  (threshold); call_doctor; COMBINED FACTORS, no escalation (as in §G, but
+  here for lack of data, not because 30 ≤ 50). Episode 0 `urgent`/
+  `call_doctor`, `noncontrolled/unknown`.
+- Step 9 (97): alert closed, episode 0 `improved`.
+- Step 12: ALERT, `env=unknown`, R = 0.605 (urgent) (§G: bad, 0.605);
+  doctor in cooldown → notify_family; CBR "only 1 matching cases"; COMBINED
+  FACTORS, **no ESCALATING, no 112** (§G: escalation with pollution 60).
+  Episode 1 `urgent`/`notify_family`; **no `update_episode`**.
+- Step 13 (97): alert closed, episode 1 `improved`.
+- API calls: doctor (8), family (12). No CALLER or DISPATCHER line.
+
+§M checks of S17 (5): all expected **FAIL** — alerts (env unknown at both
+steps, R 0.605 at step 8); API calls (no 112 at 12); "step 12 ESCALATING
+(60)"; "update_episode only for episode 1"; `[§M proxy]` 1 × 112 (none).
+
+### A3 — S10 without state transfer (`a3_s10_no_transfer`)
+
+Controlled; 97 × 5, 88, → noncontrolled, 88, 88, 88, 97, → controlled, 88,
+97. No smart-city readings (outdoor ambient unknown, as in §F/§G).
+
+- Step 6: controlled tier-1 alert, R = 0.5935 → call_doctor, episode 0,
+  follow-up started by the controlled agent (unchanged).
+- First transition: `[CTRL-ENV] [ABLATION A3] Hand-over 1 to
+  non_controlled_env_agent: EMPTY state sent; local state discarded: open
+  alerts=[alert_open(spo2,1)] follow-ups=[followup(spo2,0,0)] …`; the
+  non-controlled agent "Took over monitoring: open alerts=[] follow-ups=[] …
+  history transferred for 0 biomarkers"; manager "Hand-over 1 … confirmed".
+- Steps 7–9: the non-controlled agent has no open alert and an empty history:
+  "Low SpO2 - reading #1 of 3", #2, confirmed; **ALERT at step 9**, tier 1,
+  `env=unknown`, trend `insufficient_history` (3 readings),
+  **R = (0.45 + 0.25) × 0.75 + 0.30 × 0.475 = 0.6675 (urgent)**. Coordinator:
+  urgent; CBR cold start (episode 0 has no outcome: its follow-up was
+  discarded); doctor in cooldown → notify_family; COMBINED FACTORS, no
+  escalation (no pollution data). Episode 1 `urgent`/`notify_family`,
+  `noncontrolled/unknown`.
+- Step 10 (97): the non-controlled agent closes the alert; episode 1
+  `improved`.
+- Second transition: `[NON-CTRL-ENV] [ABLATION A3] Hand-over 2 …: EMPTY …
+  open alerts=[] follow-ups=[]`; "Took over … for 0 biomarkers"; "Hand-over
+  2 … confirmed".
+- Step 11 (88): the controlled agent's history was emptied at hand-over 1, so
+  the trend is `insufficient_history`: ALERT tier 1, **R = 0.531 (warning)**
+  with ambient good (0.7 × 0.75 + 0.30 × 0.02), or 0.5604 (warning) if the
+  biomarker is processed before the home readings of the step (same order
+  dependence as §L; warning in both cases). Coordinator: urgent (threshold);
+  CBR "only 1 matching cases" (episode 1, improved); doctor in cooldown →
+  notify_family; episode 2.
+- Step 12 (97): alert closed; episode 2 `improved`.
+- **Episode 0 never gets an outcome** (stays `no_data`). Three coordinator
+  alerts (6, 9, 11), API calls doctor (6), family (9), family (11).
+- Relation to earlier behaviour: §F ("Before this review") recorded S10
+  before the hand-over carried the open alert: the non-controlled agent
+  confirmed and alerted again at step 9 (the same duplicate predicted here)
+  and the controlled agent did NOT alert at step 11 because its stale
+  `alert_open` survived. A3 differs in the second point: the outgoing monitor
+  discards its state, so the controlled agent does alert at step 11. (The
+  task statement placed that record in §M; it is in §F, with §I describing
+  the current hand-over.)
+
+§M checks of S10 (7): expected PASS — step 6 alert → call_doctor; manager
+confirms hand-overs 1 and 2, no hand-over error; `[§M proxy]` 0 × 112.
+Expected **FAIL** — "hand-over 1 carries alert_open… followup…" (no production
+hand-over line); "steps 7–9: no confirmation line and no alert"; "episode 0
+stable at step 9 … episode 1 improved at 12"; "step 11: … R = 0.5935 …;
+2 coordinator alerts".
+
+### A3 — S15 without state transfer (`a3_s15_no_transfer`)
+
+Non-controlled from before step 1 (hand-over 1 controlled → non-controlled,
+empty in production too), pollution 30; 97 × 5, glucose 220 × 3, 150, →
+controlled, → noncontrolled, 220, 150, cancel, 220 × 3, 100.
+
+- Hand-over 1 (start): `[CTRL-ENV] [ABLATION A3] Hand-over 1 …: EMPTY …
+  open alerts=[] follow-ups=[] intensive monitoring=[]` (nothing to lose).
+- Steps 6–8: #1, #2, confirmed; ALERT glucose 220 at step 8, R = 0.467
+  (warning) (unchanged); coordinator: warning → family; intensive monitoring
+  requested to `non_controlled_env_agent`: "INTENSIVE MONITORING of glucose
+  ACTIVE". Step 9 (150): closed; episode 0 `improved`.
+- Hand-over 2 (→ controlled): `[NON-CTRL-ENV] [ABLATION A3] Hand-over 2 …
+  EMPTY … intensive monitoring=[glucose]`: the intensive monitoring is lost.
+  Hand-over 3 (→ noncontrolled): `[CTRL-ENV] [ABLATION A3] Hand-over 3 …
+  intensive monitoring=[]`.
+- Step 10 (220): **"High glucose - reading #1 of 3 required. Awaiting
+  confirmation."** — no intensive escalation, **no alert** (§G: alert at 10,
+  urgent, doctor). Step 11 (150): normal; counter reset; no outcome (no
+  episode open).
+- Cancellation: the coordinator prints "Operator cancels intensive monitoring
+  of glucose"; **no agent prints "CANCELLED"** (neither holds it; the
+  production plan for that case is silent).
+- Steps 12–14: #1, #2, confirmed; ALERT at step 14, R = 0.467 (warning): the
+  history [220, 220, 220, 150, 220] (steps 14–10, collected after the
+  hand-over emptied it) is the same as in production, so the score is too.
+  Coordinator: warning; CBR "only 1 matching cases" (episode 0); family
+  already notified (< 1 min) → monitor; episode 1 `warning`/`monitor`.
+- Step 15 (100): closed; episode 1 `improved`.
+- Two coordinator alerts (8, 14); API calls: family (8) only (§G: family 8,
+  doctor 10). The glucose excursion of steps 10–11 is not reported.
+
+§M checks of S15 (7): expected PASS — `[§M proxy]` 0 × 112. Expected **FAIL**
+— alerts at 8, 10, 14 (8 and 14 only); confirmations "step 10 by intensive"
+(normal #1 at 10, then 12–14); intensive ACTIVE then CANCELLED (no
+CANCELLED); hand-overs carry `[glucose]` (no production hand-over line, take-overs
+carry `[]`); coordinator "8 family, 10 doctor, 14 monitor" (8 family, 14
+monitor); outcomes 0, 1, 2 at 9, 11, 15 (0 at 9, 1 at 15).
+
+### All ablation runs
+
+- Exit 0, no exceptions, no inapplicable plans; trace header `dirty=0`
+  (no change in `src/`) and the commit that adds this section.
+- **Repeatability:** within each run the decisions are identical in the three
+  repetitions, except the order-dependent value of A3 S10 step 11 (0.531 or
+  0.5604, warning in both).
+- No run changes any production file; `scenarios/extract.py` and the §L/§M
+  results are not affected (the ablation traces are not assigned to any
+  phase there).
+
+## O. Ablation A4 (2026-12-03)
+
+*Written 2026-12-03, before any A4 run, from reading the code and with the
+results of §N (A1–A3) already seen.* Section N is unchanged. Code: the
+release code (`src/` unchanged since v1.0.0) plus the wrapper
+`scenarios/ablation/a4_history_only_handover.asl`, committed together with
+this section. Same method as §N (wrapper added with `.add_plan(…, self,
+begin)` by an initial goal; driver beliefs of the base scenario unchanged).
+Two runs, three times each (label `abl_run1`–`abl_run3`), each in a new JVM:
+
+| Run | Ablation | Base scenario | Wrapped agents |
+|---|---|---|---|
+| `a4_s10_shared_repo` | A4 per environment, shared repository | S10 `s10_handoff` | both monitors |
+| `a4_s15_shared_repo` | A4 per environment, shared repository | S15 `s15_intensive` | both monitors |
+
+Run with `SCENARIO_TIMEOUT=600 scenarios/run_scenario.sh ablation/<run>
+abl_run<k>`; checked by `scenarios/extract_ablation.py`.
+
+**Definition of A4 (per environment with a shared repository).** Counterpart
+of `per_env_shared_repo` (`tools/ABLATION_DESIGN.md`, section H). The
+person's repository H (`store`) is shared by both monitors in production
+too; A4 removes only the hand-over of the **decision state**. The outgoing
+monitor runs the production `+!hand_over` (same guards, environment switch,
+counter reset; it hands over its recent readings `history/2` and clears them
+locally, as in production) but sends `state([], [], Hists, [], [])` and
+**keeps** its open alerts, alert references and directions, follow-ups and
+intensive monitoring. That state is frozen while the monitor is inactive
+(only the active monitor processes readings) and is resumed when the person
+comes back. Instead of the production `Hand-over to <peer>: …` line it
+prints `[<tag>] [ABLATION A4] Hand-over <seq> to <peer>: history only sent
+(3 biomarkers); decision state kept here: open alerts=… follow-ups=…
+intensive monitoring=…`. The incoming monitor is production code: it merges
+the history, keeps its own (possibly stale) decision state, prints `Took over
+monitoring: open alerts=<its own> follow-ups=<its own> intensive
+monitoring=[] history transferred for 3 biomarkers` (the open alerts and
+follow-ups printed are those it holds after the merge; the intensive list is
+the transferred one) and confirms to the manager.
+
+**Proof that the ablated plan ran** (checked in every run):
+
+| Run | Install lines | Lines proving the ablated plan executed |
+|---|---|---|
+| A4 S10 | `[ABLATION A4] wrapper installed` × 2 (CTRL-ENV, NON-CTRL-ENV) | `[ABLATION A4] Hand-over <seq> … history only sent (3 biomarkers)` at **every** hand-over: 1 from CTRL-ENV (kept: `[alert_open(spo2,1)]`, `[followup(spo2,0,0)]`, `[]`), 2 from NON-CTRL-ENV (kept: `[]`, `[]`, `[]`); take-over 1 (NON-CTRL-ENV) `open alerts=[] follow-ups=[] intensive monitoring=[] history transferred for 3 biomarkers`; take-over 2 (CTRL-ENV) `open alerts=[alert_open(spo2,1)] follow-ups=[followup(spo2,0,0)] intensive monitoring=[] history transferred for 3 biomarkers` (its own stale state); no production `Hand-over to` line; no A3 line |
+| A4 S15 | as S10 | `[ABLATION A4] Hand-over …` × 3: 1 CTRL-ENV (kept `[]`, `[]`, `[]`), 2 NON-CTRL-ENV (kept `[]`, `[]`, `[glucose]`), 3 CTRL-ENV (kept `[]`, `[]`, `[]`); 3 take-overs, all `open alerts=[] follow-ups=[] intensive monitoring=[] history transferred for 3 biomarkers`; no production `Hand-over to` line |
+
+As in §N, an install line after the first use, or a production `Hand-over
+to` line, makes the run invalid.
+
+### A4 — S10 with a shared repository (`a4_s10_shared_repo`)
+
+Controlled; 97 × 5, 88, → noncontrolled, 88, 88, 88, 97, → controlled, 88,
+97. No smart-city readings (outdoor ambient unknown).
+
+- Step 6: unchanged (controlled tier-1 alert, R = 0.5935 → call_doctor,
+  episode 0, follow-up started by the controlled agent).
+- Hand-over 1: `[CTRL-ENV] [ABLATION A4] Hand-over 1 to
+  non_controlled_env_agent: history only sent (3 biomarkers); decision state
+  kept here: open alerts=[alert_open(spo2,1)] follow-ups=[followup(spo2,0,0)]
+  intensive monitoring=[]`; the non-controlled agent "Took over monitoring:
+  open alerts=[] follow-ups=[] intensive monitoring=[] history transferred
+  for 3 biomarkers".
+- Steps 7–9: as A3 for the decisions (no open alert in the non-controlled
+  agent): #1 (7), #2 (8), confirmed; **ALERT at step 9**, tier 1,
+  `env=unknown`, but now with the transferred history: SpO2 history 88, 88,
+  88, 88, 97 (newest first, 5 readings), trend **available**, stable abnormal
+  0.50: **R = 0.45 × 0.75 + 0.25 × 0.50 + 0.30 × 0.475 = 0.605 (urgent)**
+  (A3: 0.6675 with insufficient history). Coordinator: urgent; CBR cold start
+  (episode 0 has no outcome: its follow-up is frozen in the controlled
+  agent); doctor in cooldown → notify_family; COMBINED FACTORS, no escalation
+  (no pollution data). Episode 1 `urgent`/`notify_family`,
+  `noncontrolled/unknown`; follow-up started by the non-controlled agent.
+- Step 10 (97): the non-controlled agent closes its alert; episode 1
+  `improved` (after 0 follow-up readings).
+- Hand-over 2: `[NON-CTRL-ENV] [ABLATION A4] Hand-over 2 to
+  controlled_env_agent: history only sent (3 biomarkers); decision state
+  kept here: open alerts=[] follow-ups=[] intensive monitoring=[]`; the
+  controlled agent "Took over monitoring: **open
+  alerts=[alert_open(spo2,1)] follow-ups=[followup(spo2,0,0)]** intensive
+  monitoring=[] history transferred for 3 biomarkers": it resumes the alert
+  and follow-up of step 6, stale (the condition was handled outdoors by
+  episode 1 and closed at step 10).
+- Step 11 (88): the stale `alert_open(spo2,1)` (direction low) covers the
+  reading: **no alert** (production: alert → family, episode 1). The
+  follow-up of episode 0 counts the reading (n = 1); no line.
+- Step 12 (97): the controlled agent closes the stale alert: "Alert for spo2
+  closed: value 97 back in normal range."; **episode 0 `improved`** "after 1
+  follow-up readings" (production: episode 0 `stable` at step 9, outdoors).
+- Two coordinator alerts (6 controlled, 9 non-controlled), API calls doctor
+  (6), family (9). Outcomes: episode 1 improved (10, non-controlled),
+  episode 0 improved (12, controlled). The SpO2 88 of step 11 never reaches
+  the coordinator, and episode 0's outcome is observed six steps after its
+  alert, after a period in another environment where a different alert
+  handled the same condition.
+- Comparison: same number of coordinator alerts as production (2) but at
+  steps 6 and 9 instead of 6 and 11; the duplicate of A3 at step 9 is still
+  there (the shared history does not prevent it: the confirmation counters
+  and `alert_open` decide, not the history); unlike A3, episode 0 does get an
+  outcome, a stale one. Same pattern as the earlier S10 recorded in §F
+  ("Before this review": duplicate at step 9, no alert at step 11 because of
+  the stale `alert_open`).
+
+§M checks of S10 (7): expected PASS — step 6 alert → call_doctor; manager
+confirms hand-overs 1 and 2, no hand-over error; `[§M proxy]` 0 × 112.
+Expected **FAIL** — "hand-over 1 carries alert_open… followup…" (no
+production hand-over line); "steps 7–9: no confirmation line and no alert";
+"episode 0 stable at step 9 …"; "step 11: controlled alerts again …".
+
+### A4 — S15 with a shared repository (`a4_s15_shared_repo`)
+
+Non-controlled from before step 1, pollution 30; 97 × 5, glucose 220 × 3,
+150, → controlled, → noncontrolled, 220, 150, cancel, 220 × 3, 100.
+
+- Hand-over 1 (start): A4 line from CTRL-ENV, nothing kept.
+- Steps 6–8: #1, #2, confirmed; ALERT glucose 220 at step 8, R = 0.467
+  (warning); coordinator: warning → family; intensive monitoring requested
+  to `non_controlled_env_agent`: "INTENSIVE MONITORING of glucose ACTIVE".
+  Step 9 (150): closed; episode 0 `improved`.
+- Hand-over 2 (→ controlled): A4 line from NON-CTRL-ENV, **kept
+  `intensive monitoring=[glucose]`**; the controlled agent takes over with
+  `intensive monitoring=[]`. Hand-over 3 (→ noncontrolled), immediately
+  after, no reading in between: A4 line from CTRL-ENV, nothing kept; the
+  non-controlled agent takes over with `intensive monitoring=[]` but **still
+  holds its own `intensive_monitoring(glucose)`** from before hand-over 2.
+- Therefore every decision is as in production (§G/§H/§L): step 10 (220)
+  "High glucose - reading #1 of 3 normally required; intensive monitoring of
+  glucose active: escalating now.", ALERT urgent, R = 0.645 or 0.617 (the
+  order dependence recorded in §L; the history went to the controlled agent
+  and came back, as in production) → doctor (CBR "only 0 matching cases");
+  step 11 closed, episode 1 improved; the operator's cancellation reaches the
+  non-controlled agent, which prints "INTENSIVE MONITORING of glucose
+  CANCELLED (by emergency)"; steps 12–14 #1, #2, confirmed, ALERT at 14
+  R = 0.467 (warning) → monitor (family cooldown), CBR "only 1 matching";
+  step 15 closed, episode 2 improved.
+- Three coordinator alerts (8, 10, 14), API calls family (8), doctor (10).
+  The decisions (alerts, stored episodes, outcomes, CBR messages, API calls)
+  are expected to equal those of the production traces
+  `s15_intensive_m_run1`–`m_run3`, with the step-10 risk score allowed to be
+  0.617 or 0.645.
+- Why A4 is harmless here and harmful in S10: in S15 the person returns to
+  the same monitor without any reading in between, so the state it kept is
+  still current; in S10 the condition evolved while the monitor was inactive
+  (alert closed outdoors), so the state it resumes is stale.
+
+§M checks of S15 (7): expected PASS — alerts at 8, 10, 14; confirmations with
+step 10 by intensive; intensive ACTIVE then CANCELLED; coordinator "8 family,
+10 doctor, 14 monitor"; outcomes 0, 1, 2 at 9, 11, 15; `[§M proxy]` 0 × 112.
+Expected **FAIL** — "hand-overs to controlled and back carry [glucose]; both
+take-overs report it" (no production hand-over line; the take-overs carry
+`[]`).
+
+*Note added 2026-12-03, after the `abl_run1`–`abl_run3` runs (the text above
+is unchanged).* The expectation that the decisions equal those of the
+production traces "with the step-10 risk score allowed to be 0.617 or 0.645"
+was incomplete: the order dependence recorded in §G/§H/§L also changes the
+**ambient status** of that alert and the context of the episode it stores.
+If the outdoor readings of step 10 are processed before the glucose reading,
+the alert has `env=good`, R = 0.617 and episode 1 is stored as
+`noncontrolled/good`; if after, `env=unknown`, R = 0.645 and
+`noncontrolled/unknown`. The three production traces (`s15_intensive_m_run1`–
+`m_run3`) have unknown/0.645; the three A4 traces have good/0.617 (the order
+§G had predicted). Everything else is identical: step, value, urgent level,
+trend, severity, `call_doctor`, CBR "only 0 matching cases", outcomes and API
+calls. Why the order differs consistently between the two sets of runs was
+not established (the A4 take-over transfers no intensive monitoring, so the
+incoming agent's atomic take-over does less work, which may shift when it
+handles the step-10 percepts; this is a guess, not checked).
+`extract_ablation.py` keeps the original check (it fails in the three runs)
+and adds the corrected one, which also masks the ambient status of that alert
+and of its stored episode and requires the pair to be good/0.617 or
+unknown/0.645.
+
+### All A4 runs
+
+- Exit 0, no exceptions, no inapplicable plans; trace header `dirty=0` and
+  the commit that adds this section.
+- **Repeatability:** within each run the decisions are identical in the
+  three repetitions, except the order-dependent step-10 risk score of S15
+  (0.617 or 0.645, urgent in both). A4 S10 has no order-dependent value:
+  the step-9 alert is outdoors (no home readings in the score) and step 11
+  raises no alert.

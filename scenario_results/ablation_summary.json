@@ -1,0 +1,2783 @@
+{
+  "traces": {
+    "a1_s6_no_cbr_abl_run1": {
+      "run": "a1_s6_no_cbr",
+      "label": "abl_run1",
+      "ablation": "A1",
+      "base": "s6_cbr_escalation",
+      "file": "a1_s6_no_cbr_abl_run1.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed once: [EMERG] [ABLATION A1]",
+          "result": "PASS",
+          "observed": "[('EMERG', 'A1')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17} first uses=[('EMERG', 118), ('EMERG', 154), ('EMERG', 1276), ('EMERG', 1310), ('EMERG', 2434), ('EMERG', 2468)] bad=[]"
+        },
+        {
+          "expected": "'CBR adjustment skipped' x 8: [(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]"
+        },
+        {
+          "expected": "no production '[EMERG] CBR' line",
+          "result": "PASS",
+          "observed": "0 CBR lines"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "triage per alert (stored severity, calls): [(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "episode 6 urgent/call_doctor, episode 7 critical/call_112",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', 'call_doctor', 'controlled/good'), (7, 'critical', 'call_112', 'controlled/good')]"
+        },
+        {
+          "expected": "112 calls at steps 7 and 382",
+          "result": "PASS",
+          "observed": "[7, 382]"
+        },
+        {
+          "expected": "episode outcomes unchanged [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "result": "PASS",
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "triage per alert, severity after CBR (stored episode): (6 urgent doctor) (7 critical 112) (131 urgent doctor) (132 critical family) (256 urgent doctor) (257 critical family) (381 CRITICAL 112) (382 critical family)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "Tier 1 at each 88, Tier 2 at each 83, alert closed at each first 97",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "tiers=[(6, 1), (7, 2), (131, 1), (132, 2), (256, 1), (257, 2), (381, 1), (382, 2)] closed=[8, 133, 258, 383]"
+        },
+        {
+          "expected": "CBR: cold, 0, 1, 1, 2, 2, ESCALATE urgent → critical (rate 1), keep critical (rate 0)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "6:  | 7:  | 131:  | 132:  | 256:  | 257:  | 381:  | 382: "
+        },
+        {
+          "expected": "episode 6 stored as critical / call_112 with value 88",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "(6, 'urgent', 'call_doctor', '88.0')"
+        },
+        {
+          "expected": "episode outcomes [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        },
+        {
+          "expected": "[§M proxy] 2 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1', 'dispatcher_2']; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=2 callers=2 dispatchers=2 pairs=[(157, 164, 165, 'dispatcher_1'), (3630, 3637, 3638, 'dispatcher_2')]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [7, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [131, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [132, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [256, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [257, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [381, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [382, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [7, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"], [131, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [132, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [256, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [257, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [381, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [382, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"]], [[7, \"controlled_env_agent\", 0, \"worsened\"], [8, \"controlled_env_agent\", 1, \"improved\"], [132, \"controlled_env_agent\", 2, \"worsened\"], [133, \"controlled_env_agent\", 3, \"improved\"], [257, \"controlled_env_agent\", 4, \"worsened\"], [258, \"controlled_env_agent\", 5, \"improved\"], [382, \"controlled_env_agent\", 6, \"worsened\"], [383, \"controlled_env_agent\", 7, \"improved\"]], [], [[6, \"Medical professional notified\", \"spo2\"], [7, \"Emergency services dispatched\", \"spo2\"], [131, \"Medical professional notified\", \"spo2\"], [132, \"Family/caregiver notified\", \"spo2\"], [256, \"Medical professional notified\", \"spo2\"], [257, \"Family/caregiver notified\", \"spo2\"], [381, \"Medical professional notified\", \"spo2\"], [382, \"Emergency services dispatched\", \"spo2\"]]]"
+    },
+    "a1_s6_no_cbr_abl_run2": {
+      "run": "a1_s6_no_cbr",
+      "label": "abl_run2",
+      "ablation": "A1",
+      "base": "s6_cbr_escalation",
+      "file": "a1_s6_no_cbr_abl_run2.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed once: [EMERG] [ABLATION A1]",
+          "result": "PASS",
+          "observed": "[('EMERG', 'A1')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17} first uses=[('EMERG', 118), ('EMERG', 154), ('EMERG', 1277), ('EMERG', 1313), ('EMERG', 2434), ('EMERG', 2470)] bad=[]"
+        },
+        {
+          "expected": "'CBR adjustment skipped' x 8: [(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]"
+        },
+        {
+          "expected": "no production '[EMERG] CBR' line",
+          "result": "PASS",
+          "observed": "0 CBR lines"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "triage per alert (stored severity, calls): [(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "episode 6 urgent/call_doctor, episode 7 critical/call_112",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', 'call_doctor', 'controlled/good'), (7, 'critical', 'call_112', 'controlled/good')]"
+        },
+        {
+          "expected": "112 calls at steps 7 and 382",
+          "result": "PASS",
+          "observed": "[7, 382]"
+        },
+        {
+          "expected": "episode outcomes unchanged [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "result": "PASS",
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "triage per alert, severity after CBR (stored episode): (6 urgent doctor) (7 critical 112) (131 urgent doctor) (132 critical family) (256 urgent doctor) (257 critical family) (381 CRITICAL 112) (382 critical family)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "Tier 1 at each 88, Tier 2 at each 83, alert closed at each first 97",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "tiers=[(6, 1), (7, 2), (131, 1), (132, 2), (256, 1), (257, 2), (381, 1), (382, 2)] closed=[8, 133, 258, 383]"
+        },
+        {
+          "expected": "CBR: cold, 0, 1, 1, 2, 2, ESCALATE urgent → critical (rate 1), keep critical (rate 0)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "6:  | 7:  | 131:  | 132:  | 256:  | 257:  | 381:  | 382: "
+        },
+        {
+          "expected": "episode 6 stored as critical / call_112 with value 88",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "(6, 'urgent', 'call_doctor', '88.0')"
+        },
+        {
+          "expected": "episode outcomes [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        },
+        {
+          "expected": "[§M proxy] 2 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1', 'dispatcher_2']; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=2 callers=2 dispatchers=2 pairs=[(157, 164, 165, 'dispatcher_1'), (3630, 3637, 3638, 'dispatcher_2')]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [7, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [131, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [132, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [256, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [257, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [381, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [382, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [7, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"], [131, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [132, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [256, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [257, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [381, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [382, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"]], [[7, \"controlled_env_agent\", 0, \"worsened\"], [8, \"controlled_env_agent\", 1, \"improved\"], [132, \"controlled_env_agent\", 2, \"worsened\"], [133, \"controlled_env_agent\", 3, \"improved\"], [257, \"controlled_env_agent\", 4, \"worsened\"], [258, \"controlled_env_agent\", 5, \"improved\"], [382, \"controlled_env_agent\", 6, \"worsened\"], [383, \"controlled_env_agent\", 7, \"improved\"]], [], [[6, \"Medical professional notified\", \"spo2\"], [7, \"Emergency services dispatched\", \"spo2\"], [131, \"Medical professional notified\", \"spo2\"], [132, \"Family/caregiver notified\", \"spo2\"], [256, \"Medical professional notified\", \"spo2\"], [257, \"Family/caregiver notified\", \"spo2\"], [381, \"Medical professional notified\", \"spo2\"], [382, \"Emergency services dispatched\", \"spo2\"]]]"
+    },
+    "a1_s6_no_cbr_abl_run3": {
+      "run": "a1_s6_no_cbr",
+      "label": "abl_run3",
+      "ablation": "A1",
+      "base": "s6_cbr_escalation",
+      "file": "a1_s6_no_cbr_abl_run3.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed once: [EMERG] [ABLATION A1]",
+          "result": "PASS",
+          "observed": "[('EMERG', 'A1')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17} first uses=[('EMERG', 117), ('EMERG', 154), ('EMERG', 1277), ('EMERG', 1313), ('EMERG', 2434), ('EMERG', 2470)] bad=[]"
+        },
+        {
+          "expected": "'CBR adjustment skipped' x 8: [(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent'), (7, 'critical'), (131, 'urgent'), (132, 'critical'), (256, 'urgent'), (257, 'critical'), (381, 'urgent'), (382, 'critical')]"
+        },
+        {
+          "expected": "no production '[EMERG] CBR' line",
+          "result": "PASS",
+          "observed": "0 CBR lines"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "triage per alert (stored severity, calls): [(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "episode 6 urgent/call_doctor, episode 7 critical/call_112",
+          "result": "PASS",
+          "observed": "[(6, 'urgent', 'call_doctor', 'controlled/good'), (7, 'critical', 'call_112', 'controlled/good')]"
+        },
+        {
+          "expected": "112 calls at steps 7 and 382",
+          "result": "PASS",
+          "observed": "[7, 382]"
+        },
+        {
+          "expected": "episode outcomes unchanged [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "result": "PASS",
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "triage per alert, severity after CBR (stored episode): (6 urgent doctor) (7 critical 112) (131 urgent doctor) (132 critical family) (256 urgent doctor) (257 critical family) (381 CRITICAL 112) (382 critical family)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 'urgent', ['doctor']), (7, 'critical', ['112']), (131, 'urgent', ['doctor']), (132, 'critical', ['family']), (256, 'urgent', ['doctor']), (257, 'critical', ['family']), (381, 'urgent', ['doctor']), (382, 'critical', ['112'])]"
+        },
+        {
+          "expected": "Tier 1 at each 88, Tier 2 at each 83, alert closed at each first 97",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "tiers=[(6, 1), (7, 2), (131, 1), (132, 2), (256, 1), (257, 2), (381, 1), (382, 2)] closed=[8, 133, 258, 383]"
+        },
+        {
+          "expected": "CBR: cold, 0, 1, 1, 2, 2, ESCALATE urgent → critical (rate 1), keep critical (rate 0)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "6:  | 7:  | 131:  | 132:  | 256:  | 257:  | 381:  | 382: "
+        },
+        {
+          "expected": "episode 6 stored as critical / call_112 with value 88",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "(6, 'urgent', 'call_doctor', '88.0')"
+        },
+        {
+          "expected": "episode outcomes [(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'worsened', 7), (1, 'improved', 8), (2, 'worsened', 132), (3, 'improved', 133), (4, 'worsened', 257), (5, 'improved', 258), (6, 'worsened', 382), (7, 'improved', 383)]"
+        },
+        {
+          "expected": "[§M proxy] 2 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1', 'dispatcher_2']; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=2 callers=2 dispatchers=2 pairs=[(157, 164, 165, 'dispatcher_1'), (3630, 3637, 3638, 'dispatcher_2')]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [7, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [131, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [132, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [256, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [257, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"], [381, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [382, \"controlled_env_agent\", \"spo2\", \"83\", \"good\", \"0.706\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [7, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"], [131, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [132, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [256, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [257, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"notify_family\"], [381, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [382, \"spo2\", \"83.0\", \"controlled/good\", \"critical\", \"call_112\"]], [[7, \"controlled_env_agent\", 0, \"worsened\"], [8, \"controlled_env_agent\", 1, \"improved\"], [132, \"controlled_env_agent\", 2, \"worsened\"], [133, \"controlled_env_agent\", 3, \"improved\"], [257, \"controlled_env_agent\", 4, \"worsened\"], [258, \"controlled_env_agent\", 5, \"improved\"], [382, \"controlled_env_agent\", 6, \"worsened\"], [383, \"controlled_env_agent\", 7, \"improved\"]], [], [[6, \"Medical professional notified\", \"spo2\"], [7, \"Emergency services dispatched\", \"spo2\"], [131, \"Medical professional notified\", \"spo2\"], [132, \"Family/caregiver notified\", \"spo2\"], [256, \"Medical professional notified\", \"spo2\"], [257, \"Family/caregiver notified\", \"spo2\"], [381, \"Medical professional notified\", \"spo2\"], [382, \"Emergency services dispatched\", \"spo2\"]]]"
+    },
+    "a2_s17_no_ambient_abl_run1": {
+      "run": "a2_s17_no_ambient",
+      "label": "abl_run1",
+      "ablation": "A2",
+      "base": "s17_combined_after_doctor",
+      "file": "a2_s17_no_ambient_abl_run1.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'CTRL-ENV': 18, 'NON-CTRL-ENV': 19} first uses=[('EMERG', 73), ('NON-CTRL-ENV', 82), ('NON-CTRL-ENV', 100), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 109), ('NON-CTRL-ENV', 114)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'bad', 10)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 13), ('NON-CTRL-ENV', 'bad', 13)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('good', 1), ('bad', 10)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('good', 1), ('bad', 10)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] lines=25"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts: 8 and 12, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent'), (12, 'unknown', 0.605, 'urgent')]"
+        },
+        {
+          "expected": "coordinator: 8 urgent doctor, 12 urgent family; COMBINED FACTORS at both, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "API calls: doctor (8), family (12)",
+          "result": "PASS",
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "episodes urgent/call_doctor and urgent/notify_family, noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "CBR: cold start, only 1 matching; outcomes 0 improved (9), 1 improved (13)",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (12, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')] outcomes=[(0, 'improved', 9), (1, 'improved', 13)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts (step, env, R): [(8, 'good', 0.563), (12, 'bad', 0.605)]; controlled never alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'unknown', 0.605), (12, 'unknown', 0.605)]"
+        },
+        {
+          "expected": "API calls in order: doctor (8), family (12), 112 (12)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "step 8 COMBINED without escalation; step 12 ESCALATING (60)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "update_episode only for episode 1: critical / notify_family_and_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"], [12, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"], [12, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [13, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [12, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[8, \"Medical professional notified\", \"spo2\"], [12, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a2_s17_no_ambient_abl_run2": {
+      "run": "a2_s17_no_ambient",
+      "label": "abl_run2",
+      "ablation": "A2",
+      "base": "s17_combined_after_doctor",
+      "file": "a2_s17_no_ambient_abl_run2.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'CTRL-ENV': 18, 'NON-CTRL-ENV': 19} first uses=[('EMERG', 74), ('NON-CTRL-ENV', 82), ('NON-CTRL-ENV', 97), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 109), ('NON-CTRL-ENV', 114)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'bad', 10)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 13), ('NON-CTRL-ENV', 'bad', 13)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('good', 1), ('bad', 10)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('good', 1), ('bad', 10)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] lines=25"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts: 8 and 12, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent'), (12, 'unknown', 0.605, 'urgent')]"
+        },
+        {
+          "expected": "coordinator: 8 urgent doctor, 12 urgent family; COMBINED FACTORS at both, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "API calls: doctor (8), family (12)",
+          "result": "PASS",
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "episodes urgent/call_doctor and urgent/notify_family, noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "CBR: cold start, only 1 matching; outcomes 0 improved (9), 1 improved (13)",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (12, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')] outcomes=[(0, 'improved', 9), (1, 'improved', 13)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts (step, env, R): [(8, 'good', 0.563), (12, 'bad', 0.605)]; controlled never alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'unknown', 0.605), (12, 'unknown', 0.605)]"
+        },
+        {
+          "expected": "API calls in order: doctor (8), family (12), 112 (12)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "step 8 COMBINED without escalation; step 12 ESCALATING (60)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "update_episode only for episode 1: critical / notify_family_and_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"], [12, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"], [12, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [13, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [12, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[8, \"Medical professional notified\", \"spo2\"], [12, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a2_s17_no_ambient_abl_run3": {
+      "run": "a2_s17_no_ambient",
+      "label": "abl_run3",
+      "ablation": "A2",
+      "base": "s17_combined_after_doctor",
+      "file": "a2_s17_no_ambient_abl_run3.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'CTRL-ENV': 18, 'NON-CTRL-ENV': 19} first uses=[('EMERG', 73), ('NON-CTRL-ENV', 86), ('NON-CTRL-ENV', 98), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 111), ('NON-CTRL-ENV', 114)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'bad', 10)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'good', 1), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 2), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 3), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 4), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 5), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 6), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 7), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 8), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'good', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 13), ('NON-CTRL-ENV', 'bad', 13)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('good', 1), ('bad', 10)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('good', 1), ('bad', 10)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] lines=25"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts: 8 and 12, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent'), (12, 'unknown', 0.605, 'urgent')]"
+        },
+        {
+          "expected": "coordinator: 8 urgent doctor, 12 urgent family; COMBINED FACTORS at both, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "API calls: doctor (8), family (12)",
+          "result": "PASS",
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "episodes urgent/call_doctor and urgent/notify_family, noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "CBR: cold start, only 1 matching; outcomes 0 improved (9), 1 improved (13)",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (12, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')] outcomes=[(0, 'improved', 9), (1, 'improved', 13)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts (step, env, R): [(8, 'good', 0.563), (12, 'bad', 0.605)]; controlled never alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'unknown', 0.605), (12, 'unknown', 0.605)]"
+        },
+        {
+          "expected": "API calls in order: doctor (8), family (12), 112 (12)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'doctor'), (12, 'family')]"
+        },
+        {
+          "expected": "step 8 COMBINED without escalation; step 12 ESCALATING (60)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1; step 12 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "update_episode only for episode 1: critical / notify_family_and_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"], [12, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"], [12, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [13, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [12, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[8, \"Medical professional notified\", \"spo2\"], [12, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a2_s4b_no_ambient_abl_run1": {
+      "run": "a2_s4b_no_ambient",
+      "label": "abl_run1",
+      "ablation": "A2",
+      "base": "s4b_combined_88",
+      "file": "a2_s4b_no_ambient_abl_run1.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'NON-CTRL-ENV': 18, 'CTRL-ENV': 19} first uses=[('EMERG', 73), ('NON-CTRL-ENV', 86), ('NON-CTRL-ENV', 98), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 109), ('NON-CTRL-ENV', 114)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'bad', 1)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'bad', 1), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('bad', 1)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('bad', 1)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] lines=23"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "one alert: step 8 after #1/#2/confirmed, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent')] conf=[(6, 1), (7, 2), (8, 3)]"
+        },
+        {
+          "expected": "coordinator: 8 urgent → doctor → COMBINED FACTORS, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "episode 0 urgent/call_doctor noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "API calls: doctor (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'doctor')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "CBR cold start; outcome episode 0 stable at 11",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang')] outcomes=[(0, 'stable', 11)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "no alert from controlled_env_agent",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "none"
+        },
+        {
+          "expected": "non_controlled_env_agent alerts at step 8 after 3 confirmations, env=bad, R = 0.605 (urgent)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 R=0.605 (urgent) env=noncontrolled env=unknown"
+        },
+        {
+          "expected": "urgent → call_doctor → COMBINED FACTORS → 'ESCALATING TO CRITICAL … (65 …)' → call_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "ack does not close the alert: exactly 1 coordinator alert, no alert in steps 9–12",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "1 coordinator, 1 agent alerts"
+        },
+        {
+          "expected": "every 'ack recorded' is for the episode just stored (no one-episode lag)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "acks=[0] stored=[0]"
+        },
+        {
+          "expected": "all episodes have patient=patient_001",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "['patient_001']"
+        },
+        {
+          "expected": "'Follow-up started' for every stored episode",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "followups=[0]"
+        },
+        {
+          "expected": "episode outcomes [(0, 'stable', 11)] (id, outcome, step)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'stable', 11)]"
+        },
+        {
+          "expected": "CBR messages in order: ['cold start']",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "CBR: no resolved episodes yet — cold start, s"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"]], [[11, \"non_controlled_env_agent\", 0, \"stable\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[8, \"Medical professional notified\", \"spo2\"]]]"
+    },
+    "a2_s4b_no_ambient_abl_run2": {
+      "run": "a2_s4b_no_ambient",
+      "label": "abl_run2",
+      "ablation": "A2",
+      "base": "s4b_combined_88",
+      "file": "a2_s4b_no_ambient_abl_run2.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'NON-CTRL-ENV': 18, 'CTRL-ENV': 19} first uses=[('EMERG', 74), ('NON-CTRL-ENV', 82), ('NON-CTRL-ENV', 95), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 109), ('NON-CTRL-ENV', 114)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'bad', 1)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'bad', 1), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('bad', 1)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('bad', 1)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] lines=23"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "one alert: step 8 after #1/#2/confirmed, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent')] conf=[(6, 1), (7, 2), (8, 3)]"
+        },
+        {
+          "expected": "coordinator: 8 urgent → doctor → COMBINED FACTORS, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "episode 0 urgent/call_doctor noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "API calls: doctor (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'doctor')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "CBR cold start; outcome episode 0 stable at 11",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang')] outcomes=[(0, 'stable', 11)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "no alert from controlled_env_agent",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "none"
+        },
+        {
+          "expected": "non_controlled_env_agent alerts at step 8 after 3 confirmations, env=bad, R = 0.605 (urgent)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 R=0.605 (urgent) env=noncontrolled env=unknown"
+        },
+        {
+          "expected": "urgent → call_doctor → COMBINED FACTORS → 'ESCALATING TO CRITICAL … (65 …)' → call_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "ack does not close the alert: exactly 1 coordinator alert, no alert in steps 9–12",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "1 coordinator, 1 agent alerts"
+        },
+        {
+          "expected": "every 'ack recorded' is for the episode just stored (no one-episode lag)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "acks=[0] stored=[0]"
+        },
+        {
+          "expected": "all episodes have patient=patient_001",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "['patient_001']"
+        },
+        {
+          "expected": "'Follow-up started' for every stored episode",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "followups=[0]"
+        },
+        {
+          "expected": "episode outcomes [(0, 'stable', 11)] (id, outcome, step)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'stable', 11)]"
+        },
+        {
+          "expected": "CBR messages in order: ['cold start']",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "CBR: no resolved episodes yet — cold start, s"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"]], [[11, \"non_controlled_env_agent\", 0, \"stable\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[8, \"Medical professional notified\", \"spo2\"]]]"
+    },
+    "a2_s4b_no_ambient_abl_run3": {
+      "run": "a2_s4b_no_ambient",
+      "label": "abl_run3",
+      "ablation": "A2",
+      "base": "s4b_combined_88",
+      "file": "a2_s4b_no_ambient_abl_run3.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV, NON-CTRL-ENV and EMERG (A2)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A2'), ('EMERG', 'A2'), ('NON-CTRL-ENV', 'A2')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'EMERG': 17, 'CTRL-ENV': 18, 'NON-CTRL-ENV': 19} first uses=[('EMERG', 73), ('NON-CTRL-ENV', 86), ('NON-CTRL-ENV', 100), ('NON-CTRL-ENV', 101), ('NON-CTRL-ENV', 109), ('NON-CTRL-ENV', 112)] bad=[]"
+        },
+        {
+          "expected": "'ambient status <S> not used': [('NON-CTRL-ENV', 'bad', 1)]",
+          "result": "FALLO",
+          "observed": "[('NON-CTRL-ENV', 'bad', 1), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 2), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 3), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 4), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 5), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 6), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 7), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 8), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 9), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 10), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 11), ('NON-CTRL-ENV', 'bad', 12), ('NON-CTRL-ENV', 'bad', 12)]"
+        },
+        {
+          "expected": "(§N note 2026-12-02, corrected) NON-CTRL-ENV only; value per step changes at [('bad', 1)]; at least one line at every step from the first",
+          "result": "PASS",
+          "observed": "changes=[('bad', 1)] steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] lines=23"
+        },
+        {
+          "expected": "'pollution reading ignored' once, at step 1",
+          "result": "PASS",
+          "observed": "[('pollution', 1)]"
+        },
+        {
+          "expected": "no production 'Environment -> status=' line and no 'Environmental data updated' line",
+          "result": "PASS",
+          "observed": "status lines=0 env data=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "one alert: step 8 after #1/#2/confirmed, env=unknown, R 0.605 (urgent); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'unknown', 0.605, 'urgent')] conf=[(6, 1), (7, 2), (8, 3)]"
+        },
+        {
+          "expected": "coordinator: 8 urgent → doctor → COMBINED FACTORS, no ESCALATING",
+          "result": "PASS",
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "episode 0 urgent/call_doctor noncontrolled/unknown; no update_episode",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'noncontrolled/unknown')] updates=0"
+        },
+        {
+          "expected": "API calls: doctor (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'doctor')]"
+        },
+        {
+          "expected": "no CALLER / DISPATCHER line, no 112 call",
+          "result": "PASS",
+          "observed": "callers=0 dispatchers=0 112=0"
+        },
+        {
+          "expected": "CBR cold start; outcome episode 0 stable at 11",
+          "result": "PASS",
+          "observed": "cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang')] outcomes=[(0, 'stable', 11)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "no alert from controlled_env_agent",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "none"
+        },
+        {
+          "expected": "non_controlled_env_agent alerts at step 8 after 3 confirmations, env=bad, R = 0.605 (urgent)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 R=0.605 (urgent) env=noncontrolled env=unknown"
+        },
+        {
+          "expected": "urgent → call_doctor → COMBINED FACTORS → 'ESCALATING TO CRITICAL … (65 …)' → call_112",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 8 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=1"
+        },
+        {
+          "expected": "ack does not close the alert: exactly 1 coordinator alert, no alert in steps 9–12",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "1 coordinator, 1 agent alerts"
+        },
+        {
+          "expected": "every 'ack recorded' is for the episode just stored (no one-episode lag)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "acks=[0] stored=[0]"
+        },
+        {
+          "expected": "all episodes have patient=patient_001",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "['patient_001']"
+        },
+        {
+          "expected": "'Follow-up started' for every stored episode",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "followups=[0]"
+        },
+        {
+          "expected": "episode outcomes [(0, 'stable', 11)] (id, outcome, step)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'stable', 11)]"
+        },
+        {
+          "expected": "CBR messages in order: ['cold start']",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "CBR: no resolved episodes yet — cold start, s"
+        },
+        {
+          "expected": "[§M proxy] 1 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers ['dispatcher_1']; no other CALLER/DISPATCHER line",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[8, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"call_doctor\"]], [[11, \"non_controlled_env_agent\", 0, \"stable\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[8, \"Medical professional notified\", \"spo2\"]]]"
+    },
+    "a3_s10_no_transfer_abl_run1": {
+      "run": "a3_s10_no_transfer",
+      "label": "abl_run1",
+      "ablation": "A3",
+      "base": "s10_handoff",
+      "file": "a3_s10_no_transfer_abl_run1.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "2 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: 6 (R 0.5935) and 11 (R 0.531 or 0.5604, warning, trend insufficient_history)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning'), (11, 0.531, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.6675 (urgent), trend insufficient_history",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.6675, 'urgent', 'insufficient_history')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 11 urgent family; 3 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1; step 11 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=0"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome), only 1 matching (11)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang'), (11, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled), 2 improved (12, controlled); episode 0 never gets an outcome; closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] coordinator=[1, 2] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9), family (11)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family'), (11, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled; step 11 R=0.5309999999999999 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family']), (11, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgent']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.6675\", \"urgent\", \"insufficient_history\"], [11, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"order-dependent\", \"warning\", \"insufficient_history\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"], [11, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 2, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [11, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"], [11, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a3_s10_no_transfer_abl_run2": {
+      "run": "a3_s10_no_transfer",
+      "label": "abl_run2",
+      "ablation": "A3",
+      "base": "s10_handoff",
+      "file": "a3_s10_no_transfer_abl_run2.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "2 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: 6 (R 0.5935) and 11 (R 0.531 or 0.5604, warning, trend insufficient_history)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning'), (11, 0.531, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.6675 (urgent), trend insufficient_history",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.6675, 'urgent', 'insufficient_history')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 11 urgent family; 3 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1; step 11 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=0"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome), only 1 matching (11)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang'), (11, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled), 2 improved (12, controlled); episode 0 never gets an outcome; closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] coordinator=[1, 2] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9), family (11)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family'), (11, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled; step 11 R=0.5309999999999999 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family']), (11, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgent']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.6675\", \"urgent\", \"insufficient_history\"], [11, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"order-dependent\", \"warning\", \"insufficient_history\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"], [11, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 2, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [11, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"], [11, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a3_s10_no_transfer_abl_run3": {
+      "run": "a3_s10_no_transfer",
+      "label": "abl_run3",
+      "ablation": "A3",
+      "base": "s10_handoff",
+      "file": "a3_s10_no_transfer_abl_run3.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'NON-CTRL-ENV': 17, 'CTRL-ENV': 19} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "2 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: 6 (R 0.5935) and 11 (R 0.531 or 0.5604, warning, trend insufficient_history)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning'), (11, 0.531, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.6675 (urgent), trend insufficient_history",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.6675, 'urgent', 'insufficient_history')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 11 urgent family; 3 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1; step 11 final=urgent cbr='CBR: only 1 matching cases for spo2 (nee' api=['Family/caregiver notified'] combined=0"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome), only 1 matching (11)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang'), (11, 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgen')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled), 2 improved (12, controlled); episode 0 never gets an outcome; closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] coordinator=[1, 2] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9), family (11)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family'), (11, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (2, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled; step 11 R=0.5309999999999999 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family']), (11, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: only 1 matching cases for spo2 (need 3) — keeping urgent']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.6675\", \"urgent\", \"insufficient_history\"], [11, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"order-dependent\", \"warning\", \"insufficient_history\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"], [11, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 2, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [11, \"CBR: only 1 matching cases for spo2 (need 3) \\u2014 keeping urgent\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"], [11, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a3_s15_no_transfer_abl_run1": {
+      "run": "a3_s15_no_transfer",
+      "label": "abl_run1",
+      "ablation": "A3",
+      "base": "s15_intensive",
+      "file": "a3_s15_no_transfer_abl_run1.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 67), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "3 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 and 14 only, R 0.467 (warning); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 0.467, 'warning'), (14, 'glucose', 0.467, 'warning')]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed, 10 #1, 12 #1, 13 #2, 14 confirmed; no intensive escalation",
+          "result": "PASS",
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE); operator cancel at the coordinator; no CANCELLED line",
+          "result": "PASS",
+          "observed": "states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 14 warning monitor; CBR cold start, only 1 matching",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])] cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (14, 'CBR: only 1 matching cases for glucose (need 3) — keeping wa')]"
+        },
+        {
+          "expected": "outcomes: episode 0 improved (9), episode 1 improved (15)",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "API calls: family (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning'), (14, 'warning')] R=[0.467, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [15, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"]]]"
+    },
+    "a3_s15_no_transfer_abl_run2": {
+      "run": "a3_s15_no_transfer",
+      "label": "abl_run2",
+      "ablation": "A3",
+      "base": "s15_intensive",
+      "file": "a3_s15_no_transfer_abl_run2.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'NON-CTRL-ENV': 17, 'CTRL-ENV': 18} first uses=[('CTRL-ENV', 67), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "3 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 and 14 only, R 0.467 (warning); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 0.467, 'warning'), (14, 'glucose', 0.467, 'warning')]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed, 10 #1, 12 #1, 13 #2, 14 confirmed; no intensive escalation",
+          "result": "PASS",
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE); operator cancel at the coordinator; no CANCELLED line",
+          "result": "PASS",
+          "observed": "states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 14 warning monitor; CBR cold start, only 1 matching",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])] cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (14, 'CBR: only 1 matching cases for glucose (need 3) — keeping wa')]"
+        },
+        {
+          "expected": "outcomes: episode 0 improved (9), episode 1 improved (15)",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "API calls: family (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning'), (14, 'warning')] R=[0.467, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [15, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"]]]"
+    },
+    "a3_s15_no_transfer_abl_run3": {
+      "run": "a3_s15_no_transfer",
+      "label": "abl_run3",
+      "ablation": "A3",
+      "base": "s15_intensive",
+      "file": "a3_s15_no_transfer_abl_run3.log",
+      "commit": "c15cd41",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=c15cd41 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A3)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A3'), ('NON-CTRL-ENV', 'A3')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 18, 'NON-CTRL-ENV': 19} first uses=[('CTRL-ENV', 67), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'EMPTY state sent' line at every hand-over (seq, from, alerts, follow-ups, intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]"
+        },
+        {
+          "expected": "3 'Took over monitoring' lines, all 'history transferred for 0 biomarkers' with nothing restored",
+          "result": "PASS",
+          "observed": "['intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers', 'intensive monitoring=[] history transferred for 0 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line",
+          "result": "PASS",
+          "observed": "0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 and 14 only, R 0.467 (warning); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 0.467, 'warning'), (14, 'glucose', 0.467, 'warning')]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed, 10 #1, 12 #1, 13 #2, 14 confirmed; no intensive escalation",
+          "result": "PASS",
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE); operator cancel at the coordinator; no CANCELLED line",
+          "result": "PASS",
+          "observed": "states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 14 warning monitor; CBR cold start, only 1 matching",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])] cbr=[(8, 'CBR: no resolved episodes yet — cold start, severity unchang'), (14, 'CBR: only 1 matching cases for glucose (need 3) — keeping wa')]"
+        },
+        {
+          "expected": "outcomes: episode 0 improved (9), episode 1 improved (15)",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "API calls: family (8) only",
+          "result": "PASS",
+          "observed": "[(8, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning'), (14, 'warning')] R=[0.467, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (10, 1), (12, 1), (13, 2), (14, 3)] intensive=[]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [15, \"non_controlled_env_agent\", 1, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"]]]"
+    },
+    "a4_s10_shared_repo_abl_run1": {
+      "run": "a4_s10_shared_repo",
+      "label": "abl_run1",
+      "ablation": "A4",
+      "base": "s10_handoff",
+      "file": "a4_s10_shared_repo_abl_run1.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')] history=['3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: step 6 only (R 0.5935); NO alert at step 11 (stale alert_open covers it)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.605 (urgent), trend available (transferred history)",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.605, 'urgent', 'available')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 2 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome yet)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang')]"
+        },
+        {
+          "expected": "episodes: 0 urgent/call_doctor controlled/good, 1 urgent/notify_family noncontrolled/unknown",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'controlled/good'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled, after 0 readings), episode 0 improved (12, controlled, after 1 follow-up reading); closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] n=[0, 1] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 0, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a4_s10_shared_repo_abl_run2": {
+      "run": "a4_s10_shared_repo",
+      "label": "abl_run2",
+      "ablation": "A4",
+      "base": "s10_handoff",
+      "file": "a4_s10_shared_repo_abl_run2.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'NON-CTRL-ENV': 17, 'CTRL-ENV': 18} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')] history=['3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: step 6 only (R 0.5935); NO alert at step 11 (stale alert_open covers it)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.605 (urgent), trend available (transferred history)",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.605, 'urgent', 'available')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 2 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome yet)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang')]"
+        },
+        {
+          "expected": "episodes: 0 urgent/call_doctor controlled/good, 1 urgent/notify_family noncontrolled/unknown",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'controlled/good'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled, after 0 readings), episode 0 improved (12, controlled, after 1 follow-up reading); closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] n=[0, 1] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 0, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a4_s10_shared_repo_abl_run3": {
+      "run": "a4_s10_shared_repo",
+      "label": "abl_run3",
+      "ablation": "A4",
+      "base": "s10_handoff",
+      "file": "a4_s10_shared_repo_abl_run3.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 146), ('NON-CTRL-ENV', 210)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[]')] history=['3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[alert_open(spo2,1)]', '[followup(spo2,0,0)]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "controlled alerts: step 6 only (R 0.5935); NO alert at step 11 (stale alert_open covers it)",
+          "result": "PASS",
+          "observed": "[(6, 0.5935, 'warning')]"
+        },
+        {
+          "expected": "non-controlled: #1 (7), #2 (8), confirmed (9); ALERT 9 env=unknown R 0.605 (urgent), trend available (transferred history)",
+          "result": "PASS",
+          "observed": "[(7, 1), (8, 2), (9, 3)] [(9, 'unknown', 0.605, 'urgent', 'available')]"
+        },
+        {
+          "expected": "coordinator: 6 urgent doctor; 9 urgent family (COMBINED, no ESCALATING); 2 coordinator alerts",
+          "result": "PASS",
+          "observed": "step 6 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Medical professional notified'] combined=0; step 9 final=urgent cbr='CBR: no resolved episodes yet — cold sta' api=['Family/caregiver notified'] combined=1"
+        },
+        {
+          "expected": "CBR: cold start (6), cold start (9: episode 0 has no outcome yet)",
+          "result": "PASS",
+          "observed": "[(6, 'CBR: no resolved episodes yet — cold start, severity unchang'), (9, 'CBR: no resolved episodes yet — cold start, severity unchang')]"
+        },
+        {
+          "expected": "episodes: 0 urgent/call_doctor controlled/good, 1 urgent/notify_family noncontrolled/unknown",
+          "result": "PASS",
+          "observed": "[(0, 'urgent', 'call_doctor', 'controlled/good'), (1, 'urgent', 'notify_family', 'noncontrolled/unknown')]"
+        },
+        {
+          "expected": "outcomes: episode 1 improved (10, non-controlled, after 0 readings), episode 0 improved (12, controlled, after 1 follow-up reading); closed at 10 (non-controlled) and 12 (controlled)",
+          "result": "PASS",
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] n=[0, 1] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "API calls: doctor (6), family (9)",
+          "result": "PASS",
+          "observed": "[(6, 'doctor'), (9, 'family')]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "step 6: controlled tier-1 alert → call_doctor (episode 0)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor'])]"
+        },
+        {
+          "expected": "hand-over 1 carries alert_open(spo2,1) and followup(spo2,0,0); hand-over 2 carries nothing",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "[]"
+        },
+        {
+          "expected": "manager confirms hand-overs 1 and 2; no hand-over error",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[('1', 'non_controlled_env_agent'), ('2', 'controlled_env_agent')] errors=0"
+        },
+        {
+          "expected": "steps 7–9: no confirmation line and no alert from non_controlled_env_agent",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "3 confirmations, 1 alerts"
+        },
+        {
+          "expected": "episode 0 stable at step 9 (non-controlled, after 3 readings); closed at 10 by non-controlled; episode 1 improved at 12",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "outcomes=[(1, 'improved', 10), (0, 'improved', 12)] closed=[(10, 'non_controlled_env_agent'), (12, 'controlled_env_agent')]"
+        },
+        {
+          "expected": "step 11: controlled alerts again (tier 1, R = 0.5935) → doctor cooldown → family; CBR 'only 1 matching'; 2 coordinator alerts",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "step 6 R=0.5935 (warning) env=controlled [(6, 'urgent', ['doctor']), (9, 'urgent', ['family'])] cbr=['CBR: no resolved episodes yet — cold start, severity unchanged.', 'CBR: no resolved episodes yet — cold start, severity unchanged.']"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[6, \"controlled_env_agent\", \"spo2\", \"88\", \"good\", \"0.5935\", \"warning\", \"available\"], [9, \"non_controlled_env_agent\", \"spo2\", \"88\", \"unknown\", \"0.605\", \"urgent\", \"available\"]], [[6, \"spo2\", \"88.0\", \"controlled/good\", \"urgent\", \"call_doctor\"], [9, \"spo2\", \"88.0\", \"noncontrolled/unknown\", \"urgent\", \"notify_family\"]], [[10, \"non_controlled_env_agent\", 1, \"improved\"], [12, \"controlled_env_agent\", 0, \"improved\"]], [[6, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [9, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"]], [[6, \"Medical professional notified\", \"spo2\"], [9, \"Family/caregiver notified\", \"spo2\"]]]"
+    },
+    "a4_s15_shared_repo_abl_run1": {
+      "run": "a4_s15_shared_repo",
+      "label": "abl_run1",
+      "ablation": "A4",
+      "base": "s15_intensive",
+      "file": "a4_s15_shared_repo_abl_run1.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'NON-CTRL-ENV': 17, 'CTRL-ENV': 18} first uses=[('CTRL-ENV', 67), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')] history=['3', '3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[]', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 'warning'), (10, 'glucose', 'urgent'), (14, 'glucose', 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "step 10 escalated by the intensive monitoring kept by the non-controlled agent",
+          "result": "PASS",
+          "observed": "[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive ACTIVE (8) and CANCELLED by the operator, both in NON-CTRL-ENV",
+          "result": "PASS",
+          "observed": "[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "decisions (alerts, episodes, outcomes, CBR, API calls) identical to every production trace s15_intensive_m_run* (step-10 risk 0.617/0.645 masked)",
+          "result": "FALLO",
+          "observed": "identical to [] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']"
+        },
+        {
+          "expected": "(§O note 2026-12-03, corrected) decisions identical to every production trace with the step-10 risk AND ambient status masked (good/0.617 or unknown/0.645)",
+          "result": "PASS",
+          "observed": "identical to ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3'] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']; step 10 here: [('good', 0.617)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning'), (10, 'urgent'), (14, 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (12, 1), (13, 2), (14, 3)] intensive=[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [10, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"order-dependent\", \"urgent\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [10, \"glucose\", \"220.0\", \"noncontrolled/good\", \"urgent\", \"call_doctor\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [11, \"non_controlled_env_agent\", 1, \"improved\"], [15, \"non_controlled_env_agent\", 2, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [10, \"CBR: only 0 matching cases for glucose (need 3) \\u2014 keeping urgent\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"], [10, \"Medical professional notified\", \"glucose\"]]]"
+    },
+    "a4_s15_shared_repo_abl_run2": {
+      "run": "a4_s15_shared_repo",
+      "label": "abl_run2",
+      "ablation": "A4",
+      "base": "s15_intensive",
+      "file": "a4_s15_shared_repo_abl_run2.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'NON-CTRL-ENV': 17, 'CTRL-ENV': 18} first uses=[('CTRL-ENV', 67), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')] history=['3', '3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[]', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 'warning'), (10, 'glucose', 'urgent'), (14, 'glucose', 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "step 10 escalated by the intensive monitoring kept by the non-controlled agent",
+          "result": "PASS",
+          "observed": "[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive ACTIVE (8) and CANCELLED by the operator, both in NON-CTRL-ENV",
+          "result": "PASS",
+          "observed": "[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "decisions (alerts, episodes, outcomes, CBR, API calls) identical to every production trace s15_intensive_m_run* (step-10 risk 0.617/0.645 masked)",
+          "result": "FALLO",
+          "observed": "identical to [] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']"
+        },
+        {
+          "expected": "(§O note 2026-12-03, corrected) decisions identical to every production trace with the step-10 risk AND ambient status masked (good/0.617 or unknown/0.645)",
+          "result": "PASS",
+          "observed": "identical to ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3'] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']; step 10 here: [('good', 0.617)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning'), (10, 'urgent'), (14, 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (12, 1), (13, 2), (14, 3)] intensive=[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [10, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"order-dependent\", \"urgent\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [10, \"glucose\", \"220.0\", \"noncontrolled/good\", \"urgent\", \"call_doctor\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [11, \"non_controlled_env_agent\", 1, \"improved\"], [15, \"non_controlled_env_agent\", 2, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [10, \"CBR: only 0 matching cases for glucose (need 3) \\u2014 keeping urgent\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"], [10, \"Medical professional notified\", \"glucose\"]]]"
+    },
+    "a4_s15_shared_repo_abl_run3": {
+      "run": "a4_s15_shared_repo",
+      "label": "abl_run3",
+      "ablation": "A4",
+      "base": "s15_intensive",
+      "file": "a4_s15_shared_repo_abl_run3.log",
+      "commit": "ddd1ab2",
+      "dirty": "0",
+      "exit": "0",
+      "proof": [
+        {
+          "expected": "exit 0, no exceptions, no inapplicable plans, clean commit (dirty=0)",
+          "result": "PASS",
+          "observed": "exit=0 npe=0 no_plan=0 commit=ddd1ab2 dirty=0"
+        },
+        {
+          "expected": "wrapper installed by CTRL-ENV and NON-CTRL-ENV (A4)",
+          "result": "PASS",
+          "observed": "[('CTRL-ENV', 'A4'), ('NON-CTRL-ENV', 'A4')]"
+        },
+        {
+          "expected": "installed before the first use",
+          "result": "PASS",
+          "observed": "installs={'CTRL-ENV': 17, 'NON-CTRL-ENV': 18} first uses=[('CTRL-ENV', 66), ('CTRL-ENV', 244), ('NON-CTRL-ENV', 231)] bad=[]"
+        },
+        {
+          "expected": "one 'history only sent (3 biomarkers)' line at every hand-over (seq, from, kept alerts, kept follow-ups, kept intensive): [(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')]",
+          "result": "PASS",
+          "observed": "[(1, 'CTRL-ENV', '[]', '[]', '[]'), (2, 'NON-CTRL-ENV', '[]', '[]', '[glucose]'), (3, 'CTRL-ENV', '[]', '[]', '[]')] history=['3', '3', '3']"
+        },
+        {
+          "expected": "take-overs (agent, open alerts, follow-ups) [('non_controlled_env_agent', '[]', '[]'), ('controlled_env_agent', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]')], all 'intensive monitoring=[]' and 'history transferred for 3 biomarkers'",
+          "result": "PASS",
+          "observed": "[('non_controlled_env_agent', '[]', '[]', '[]'), ('controlled_env_agent', '[]', '[]', '[]'), ('non_controlled_env_agent', '[]', '[]', '[]')] ['oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers', 'oring=[] history transferred for 3 biomarkers']"
+        },
+        {
+          "expected": "no production 'Hand-over to' line and no A3 line",
+          "result": "PASS",
+          "observed": "production=0 a3=0"
+        },
+        {
+          "expected": "manager confirms every hand-over; no hand-over error",
+          "result": "PASS",
+          "observed": "confirmed=['1', '2', '3'] errors=0"
+        }
+      ],
+      "ablation_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467); none from controlled",
+          "result": "PASS",
+          "observed": "[(8, 'glucose', 'warning'), (10, 'glucose', 'urgent'), (14, 'glucose', 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "step 10 escalated by the intensive monitoring kept by the non-controlled agent",
+          "result": "PASS",
+          "observed": "[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive ACTIVE (8) and CANCELLED by the operator, both in NON-CTRL-ENV",
+          "result": "PASS",
+          "observed": "[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor",
+          "result": "PASS",
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "result": "PASS",
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "decisions (alerts, episodes, outcomes, CBR, API calls) identical to every production trace s15_intensive_m_run* (step-10 risk 0.617/0.645 masked)",
+          "result": "FALLO",
+          "observed": "identical to [] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']"
+        },
+        {
+          "expected": "(§O note 2026-12-03, corrected) decisions identical to every production trace with the step-10 risk AND ambient status masked (good/0.617 or unknown/0.645)",
+          "result": "PASS",
+          "observed": "identical to ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3'] of ['s15_intensive_m_run1', 's15_intensive_m_run2', 's15_intensive_m_run3']; step 10 here: [('good', 0.617)]"
+        }
+      ],
+      "base_checks": [
+        {
+          "expected": "alerts glucose at 8 (warning, R 0.467), 10 (urgent, R 0.617 or 0.645), 14 (warning, R 0.467)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning'), (10, 'urgent'), (14, 'warning')] R=[0.467, 0.617, 0.467]"
+        },
+        {
+          "expected": "confirmations 6 #1, 7 #2, 8 confirmed; 12 #1, 13 #2, 14 confirmed; step 10 by intensive",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(6, 1), (7, 2), (8, 3), (12, 1), (13, 2), (14, 3)] intensive=[(10, 'High glucose')]"
+        },
+        {
+          "expected": "intensive requested to non_controlled_env_agent at 8 (ACTIVE), CANCELLED by the operator; only one request",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "req=[(8, 'non_controlled_env_agent')] states=[('NON-CTRL-ENV', 'glucose', 'ACTIVE'), ('NON-CTRL-ENV', 'glucose', 'CANCELLED')]"
+        },
+        {
+          "expected": "hand-overs to controlled and back carry [glucose]; both take-overs report it",
+          "expected_result": "FAIL",
+          "observed_result": "FAIL",
+          "match": true,
+          "observed": "handovers=[] takeovers=[('non_controlled_env_agent', '[]'), ('controlled_env_agent', '[]'), ('non_controlled_env_agent', '[]')]"
+        },
+        {
+          "expected": "coordinator: 8 warning family; 10 urgent doctor; 14 warning monitor (family cooldown)",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(8, 'warning', ['family']), (10, 'urgent', ['doctor']), (14, 'warning', [])]"
+        },
+        {
+          "expected": "outcomes: episodes 0, 1, 2 improved at 9, 11, 15",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "[(0, 'improved', 9), (1, 'improved', 11), (2, 'improved', 15)]"
+        },
+        {
+          "expected": "[§M proxy] 0 x (CALLER kind=dta on_behalf_of=patient_001 → 112 call → DISPATCHER, same request) with dispatchers []; no other CALLER/DISPATCHER line",
+          "expected_result": "PASS",
+          "observed_result": "PASS",
+          "match": true,
+          "observed": "112 calls=0 callers=0 dispatchers=0 pairs=[]"
+        }
+      ],
+      "signature": "[[[8, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"], [10, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"order-dependent\", \"urgent\", \"available\"], [14, \"non_controlled_env_agent\", \"glucose\", \"220\", \"good\", \"0.467\", \"warning\", \"available\"]], [[8, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"notify_family\"], [10, \"glucose\", \"220.0\", \"noncontrolled/good\", \"urgent\", \"call_doctor\"], [14, \"glucose\", \"220.0\", \"noncontrolled/good\", \"warning\", \"monitor\"]], [[9, \"non_controlled_env_agent\", 0, \"improved\"], [11, \"non_controlled_env_agent\", 1, \"improved\"], [15, \"non_controlled_env_agent\", 2, \"improved\"]], [[8, \"CBR: no resolved episodes yet \\u2014 cold start, severity unchanged.\"], [10, \"CBR: only 0 matching cases for glucose (need 3) \\u2014 keeping urgent\"], [14, \"CBR: only 1 matching cases for glucose (need 3) \\u2014 keeping warning\"]], [[8, \"Family/caregiver notified\", \"glucose\"], [10, \"Medical professional notified\", \"glucose\"]]]"
+    }
+  },
+  "repeatability": {
+    "a1_s6_no_cbr": {
+      "traces": [
+        "a1_s6_no_cbr_abl_run1",
+        "a1_s6_no_cbr_abl_run2",
+        "a1_s6_no_cbr_abl_run3"
+      ],
+      "identical": true
+    },
+    "a2_s4b_no_ambient": {
+      "traces": [
+        "a2_s4b_no_ambient_abl_run1",
+        "a2_s4b_no_ambient_abl_run2",
+        "a2_s4b_no_ambient_abl_run3"
+      ],
+      "identical": true
+    },
+    "a2_s17_no_ambient": {
+      "traces": [
+        "a2_s17_no_ambient_abl_run1",
+        "a2_s17_no_ambient_abl_run2",
+        "a2_s17_no_ambient_abl_run3"
+      ],
+      "identical": true
+    },
+    "a3_s10_no_transfer": {
+      "traces": [
+        "a3_s10_no_transfer_abl_run1",
+        "a3_s10_no_transfer_abl_run2",
+        "a3_s10_no_transfer_abl_run3"
+      ],
+      "identical": true
+    },
+    "a3_s15_no_transfer": {
+      "traces": [
+        "a3_s15_no_transfer_abl_run1",
+        "a3_s15_no_transfer_abl_run2",
+        "a3_s15_no_transfer_abl_run3"
+      ],
+      "identical": true
+    },
+    "a4_s10_shared_repo": {
+      "traces": [
+        "a4_s10_shared_repo_abl_run1",
+        "a4_s10_shared_repo_abl_run2",
+        "a4_s10_shared_repo_abl_run3"
+      ],
+      "identical": true
+    },
+    "a4_s15_shared_repo": {
+      "traces": [
+        "a4_s15_shared_repo_abl_run1",
+        "a4_s15_shared_repo_abl_run2",
+        "a4_s15_shared_repo_abl_run3"
+      ],
+      "identical": true
+    }
+  }
+}

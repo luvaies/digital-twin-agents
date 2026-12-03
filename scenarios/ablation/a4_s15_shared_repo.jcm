@@ -1,0 +1,31 @@
+/*
+    Ablation run a4_s15_shared_repo: ablation A4 (per environment with a shared repository; history only at hand-over) on scenario s15_intensive.
+    Identical to scenarios/s15_intensive.jcm (same driver and readings) except the
+    source of: controlled_env_agent -> a4_shared_repo_controlled.asl, non_controlled_env_agent -> a4_shared_repo_noncontrolled.asl.
+    Production code unchanged. See scenarios/EXPECTED.md, section O.
+*/
+
+mas ablation_a4_s15_shared_repo {
+
+    agent controlled_env_agent : a4_shared_repo_controlled.asl
+
+    agent non_controlled_env_agent : a4_shared_repo_noncontrolled.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s15_intensive"), mode(noncontrolled), pollution(30.0), spo2_seq([97.0,97.0,97.0,97.0,97.0,g(220.0),g(220.0),g(220.0),g(150.0),goto(controlled),goto(noncontrolled),g(220.0),g(150.0),cancel_intensive(glucose),g(220.0),g(220.0),g(220.0),g(100.0)])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios, scenarios/ablation
+}

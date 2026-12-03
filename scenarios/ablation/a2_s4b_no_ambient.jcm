@@ -1,0 +1,31 @@
+/*
+    Ablation run a2_s4b_no_ambient: ablation A2 (no ambient context) on scenario s4b_combined_88.
+    Identical to scenarios/s4b_combined_88.jcm (same driver and readings) except the
+    source of: controlled_env_agent -> a2_no_ambient_controlled.asl, non_controlled_env_agent -> a2_no_ambient_noncontrolled.asl, emergency -> a2_no_ambient_coordinator.asl.
+    Production code unchanged. See scenarios/EXPECTED.md, section N.
+*/
+
+mas ablation_a2_s4b_no_ambient {
+
+    agent controlled_env_agent : a2_no_ambient_controlled.asl
+
+    agent non_controlled_env_agent : a2_no_ambient_noncontrolled.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : a2_no_ambient_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s4b_combined_88"), mode(noncontrolled), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,88.0,88.0,88.0,88.0,88.0,88.0]), pollution(65.0)
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios, scenarios/ablation
+}

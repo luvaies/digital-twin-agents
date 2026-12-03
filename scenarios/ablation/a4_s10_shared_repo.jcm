@@ -1,0 +1,31 @@
+/*
+    Ablation run a4_s10_shared_repo: ablation A4 (per environment with a shared repository; history only at hand-over) on scenario s10_handoff.
+    Identical to scenarios/s10_handoff.jcm (same driver and readings) except the
+    source of: controlled_env_agent -> a4_shared_repo_controlled.asl, non_controlled_env_agent -> a4_shared_repo_noncontrolled.asl.
+    Production code unchanged. See scenarios/EXPECTED.md, section O.
+*/
+
+mas ablation_a4_s10_shared_repo {
+
+    agent controlled_env_agent : a4_shared_repo_controlled.asl
+
+    agent non_controlled_env_agent : a4_shared_repo_noncontrolled.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : emergency_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s10_handoff"), mode(controlled), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,goto(noncontrolled),88.0,88.0,88.0,97.0,goto(controlled),88.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios, scenarios/ablation
+}

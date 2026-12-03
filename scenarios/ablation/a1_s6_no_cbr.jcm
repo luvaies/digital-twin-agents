@@ -1,0 +1,31 @@
+/*
+    Ablation run a1_s6_no_cbr: ablation A1 (no CBR) on scenario s6_cbr_escalation.
+    Identical to scenarios/s6_cbr_escalation.jcm (same driver and readings) except the
+    source of: emergency -> a1_no_cbr_coordinator.asl.
+    Production code unchanged. See scenarios/EXPECTED.md, section N.
+*/
+
+mas ablation_a1_s6_no_cbr {
+
+    agent controlled_env_agent : controlled_env_agent.asl
+
+    agent non_controlled_env_agent : non_controlled_env_agent.asl
+
+    agent environment_manager : context_manager.asl
+
+    agent emergency : a1_no_cbr_coordinator.asl
+
+    agent scenario_driver : scenario_driver.asl {
+        beliefs: scenario("s6_cbr_escalation"), mode(controlled), spo2_seq([97.0,97.0,97.0,97.0,97.0,88.0,83.0,97.0,hold(97.0,122),88.0,83.0,97.0,hold(97.0,122),88.0,83.0,97.0,hold(97.0,122),88.0,83.0,97.0,97.0,97.0])
+    }
+
+    workspace wks {
+        artifact env           : digital_twin.EnvSensorArtifact()
+        artifact home          : digital_twin.HomeSensorArtifact()
+        artifact non_ctrl_env  : digital_twin.NonControlledEnvSensorArtifact()
+        artifact store         : digital_twin.HumanHistoryArtifact()
+        artifact emer_api      : digital_twin.EmergencyAPIArtifact()
+    }
+
+    asl-path: src/agt, scenarios, scenarios/ablation
+}

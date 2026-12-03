@@ -6,6 +6,59 @@ the development repository; its commit identifiers are recorded in the traces
 and mapped to the phases in
 [scenario_results/REPORT.md](scenario_results/REPORT.md).
 
+## 1.1.0 (2026-12-03): analyses of the revised article
+
+`src/` is byte-identical to release 1.0.0 (development commit `4e03fe5`).
+Everything below was developed with Claude Opus 5.5 used as a coding agent
+in Visual Studio Code, under the supervision of the authors. For each
+analysis, the design and the expected results were committed in the
+development repository before any run; the hypotheses were not blind (an
+exploratory run had been seen, see `tools/ABLATION_DESIGN.md`, section G).
+
+### Added
+
+- Ablation in the temporal simulation: `tools/ABLATION_DESIGN.md` (design,
+  hypotheses, dated notes), `tools/ablation_experiment.py`,
+  `tools/ablation_results.md` and `.json`. Variants without confirmation,
+  without life cycle, without trend, without hand-over, per environment, and
+  per environment with a shared history; baselines k-of-n and EWMA. The
+  complete variant reproduces the published temporal results exactly.
+- Ablation on JaCaMo with wrapper agents that override one plan of the
+  production agents (`scenarios/ablation/`): A1 without CBR (S6), A2 without
+  ambient context (S4b, S17), A3 without transfer of state at the hand-over
+  (S10, S15), A4 hand-over of the recent readings only (S10, S15). Expected
+  behaviour in `scenarios/EXPECTED.md`, sections N and O; checker
+  `scenarios/extract_ablation.py`; report
+  `scenario_results/ABLATION_REPORT.md`; 21 traces in
+  `scenario_results/raw/a*_abl_run*.log`.
+- Properties P1-P7 of the formal description defined on trace lines
+  (`docs/PROPERTIES.md`, committed before the checker) and checked on the 90
+  traces by `tools/check_properties.py` (`tools/properties_results.md`). All
+  hold on the 69 release traces; one unexpected violation in one ablation
+  trace (the sensor artifact signals a reading before recording it in H) is
+  documented with a dated note.
+- Timing and autonomy measures over the 69 release traces:
+  `tools/timing_probe.py`, `tools/timing_results.md`.
+- Sequence diagram of S10 generated from `s10_handoff_m_run1.log`:
+  `tools/s10_sequence.py`, `docs/s10_sequence.tex`, `docs/s10_sequence.pdf`,
+  with the trace line of each item.
+
+### Changed
+
+- `scenarios/run_scenario.sh`: a scenario in a subfolder (for example
+  `ablation/a1_s6_no_cbr`) writes its trace in `scenario_results/raw/` named
+  after the file only. Scenarios S1-S20 are unaffected.
+- `SHA256SUMS` regenerated for `src/` and `scenarios/`.
+
+### Development commits of the new traces
+
+| Traces | Development commit | Content of that commit |
+|---|---|---|
+| `a1_*`, `a2_*`, `a3_*` (`abl_run1-3`) | `c15cd41` | wrappers and expectations of section N, before any run |
+| `a4_*` (`abl_run1-3`) | `ddd1ab2` | after `c72a45a` (wrappers and expectations of section O, before any run); `ddd1ab2` adds no code or expectation |
+
+The two sections marked "Unreleased" below were included in release 1.0.0.
+
 ## Unreleased: dialogue with the 112 (2026-11-14 to 2026-11-15)
 
 ### Added

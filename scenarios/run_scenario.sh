@@ -5,6 +5,7 @@
 # Usage: scenarios/run_scenario.sh <scenario> <run-label>
 #   e.g. scenarios/run_scenario.sh s2_controlled run1
 #        scenarios/run_scenario.sh s2_controlled baseline_run1
+#        scenarios/run_scenario.sh ablation/a1_s6_no_cbr abl_run1
 # Output: scenario_results/raw/<scenario>_<run-label>.log
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,7 +13,9 @@ cd "$(dirname "$0")/.."
 scenario="$1"
 label="$2"
 jcm="scenarios/${scenario}.jcm"
-out="scenario_results/raw/${scenario}_${label}.log"
+# Scenarios in a subfolder (e.g. ablation/a1_s6_no_cbr) write their trace
+# directly in scenario_results/raw/, named after the file only.
+out="scenario_results/raw/$(basename "${scenario}")_${label}.log"
 
 [ -f "$jcm" ] || { echo "No such scenario: $jcm" >&2; exit 2; }
 mkdir -p scenario_results/raw
